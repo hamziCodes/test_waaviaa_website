@@ -39,7 +39,7 @@ export function Footer() {
 				<div className="footer__base">
 					<p className="label">© 2026 Wavia</p>
 					<p className="footer__signature">
-						Built by <a href="https://hamzicodes.me">Syed M. Hamza Sultan</a>
+						Built by <a href="https://hamzicodes.me">hamziCodes</a>
 					</p>
 					<p className="label">Voice AI engine</p>
 				</div>
