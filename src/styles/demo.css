@@ -26,7 +26,8 @@
 }
 
 .report-banner__tag {
-	background: var(--c-aubergine);
+	background: var(--c-aubergine-deep);
+	border-radius: var(--r-xs);
 	color: var(--c-bone);
 	padding: 2px 8px;
 	margin-right: 10px;
@@ -43,7 +44,7 @@
 	grid-template-columns: 17.5rem minmax(0, 1fr);
 	align-items: start;
 	width: 100%;
-	max-width: 110rem;
+	max-width: min(96vw, 150rem);
 	margin-inline: auto;
 	flex: 1;
 }

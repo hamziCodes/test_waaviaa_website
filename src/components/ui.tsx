@@ -121,10 +121,34 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
 				</button>
 			</div>
 			<pre tabIndex={0} aria-label={label}>
-				<code>{code}</code>
+				<code>{highlight(code)}</code>
 			</pre>
 		</div>
 	);
+}
+
+
+/** Minimal terminal syntax colour: comments lilac-soft, strings amber,
+ * keywords lilac, numbers lime — the palette, on deep aubergine. */
+function highlight(code: string): ReactNode[] {
+	const pattern =
+		/(\/\/[^\n]*|#[^\n]*)|('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`)|\b(import|from|export|const|let|await|async|function|return|new|if|else|for|class|def|True|False|None|null|true|false)\b|(\b\d[\d_]*(?:\.\d+)?\b)/g;
+	const out: ReactNode[] = [];
+	let last = 0;
+	let key = 0;
+	for (const m of code.matchAll(pattern)) {
+		const i = m.index ?? 0;
+		if (i > last) out.push(code.slice(last, i));
+		const cls = m[1] ? 'tok-c' : m[2] ? 'tok-s' : m[3] ? 'tok-k' : 'tok-n';
+		out.push(
+			<span key={key++} className={cls}>
+				{m[0]}
+			</span>,
+		);
+		last = i + m[0].length;
+	}
+	if (last < code.length) out.push(code.slice(last));
+	return out;
 }
 
 /** The three doors, in the master doc's audience order. */

@@ -8,16 +8,16 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
-	scroll-padding-top: 24px;
+	scroll-padding-top: calc(var(--nav-h-thin) + 16px);
 }
 
 body {
 	margin: 0;
 	background: var(--ground);
 	color: var(--ink);
-	font-family: var(--font-display);
+	font-family: var(--font-body);
 	font-size: var(--fs-body);
-	line-height: 1.5;
+	line-height: 1.6;
 	font-weight: 400;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -106,6 +106,7 @@ samp {
 	background: var(--panel);
 	padding: 0.05em 0.35em;
 	border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+	border-radius: var(--r-xs);
 	font-size: 0.8em;
 	white-space: break-spaces;
 	word-break: break-word;
@@ -143,7 +144,8 @@ button {
 }
 
 .skip-link {
-	position: absolute;
+	position: fixed;
+	border-radius: var(--r-sm);
 	left: var(--gutter);
 	top: 8px;
 	z-index: 100;
@@ -174,18 +176,8 @@ button {
 	}
 }
 
-/* Root scaling on very wide screens — every rem on the site grows together. */
-@media (min-width: 2000px) {
-	html {
-		font-size: 17.5px;
-	}
-}
-
-@media (min-width: 2500px) {
-	html {
-		font-size: 19px;
-	}
-}
+/* No root-font scaling: display type and layout grow fluidly via tokens,
+ * reading text caps early (see tokens.css). */
 
 /* Paper is not flat: a faint lilac wash top-right, a lime breath bottom-left,
  * and a whisper of dot-grid over the bone ground. */

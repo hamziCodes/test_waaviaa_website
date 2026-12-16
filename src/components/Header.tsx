@@ -6,6 +6,24 @@ import { Wordmark } from './Wordmark';
 
 export function Header() {
 	const [open, setOpen] = useState(false);
+	const [thin, setThin] = useState(false);
+
+	// Full-size nav on the hero; it thins out once the hero is behind you.
+	useEffect(() => {
+		let raf = 0;
+		const onScroll = () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(() => {
+				setThin(window.scrollY > Math.max(420, window.innerHeight * 0.72));
+			});
+		};
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', onScroll);
+		};
+	}, []);
 	const navId = useId();
 	const { pathname } = useLocation();
 
@@ -24,7 +42,7 @@ export function Header() {
 	}, [open]);
 
 	return (
-		<header className="site-header">
+		<header className="site-header" data-thin={thin}>
 			<div className="wrap" style={{ position: 'relative' }}>
 				<div className="masthead">
 					<Wordmark />
