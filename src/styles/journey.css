@@ -557,12 +557,14 @@
 		font-size: 1.2rem;
 	}
 
-	.journey__stations .label {
-		display: none;
-	}
-
-	.journey__stations a[data-state='active'] .label {
-		display: inline;
+	/* Hidden from sight only, so every dot keeps its name for screen readers. */
+	.journey__stations a:not([data-state='active']) .label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 }
 
