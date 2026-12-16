@@ -873,7 +873,7 @@ main > .section:nth-child(odd of .section) .kicker {
 	line-height: 0.95;
 }
 
-.door p {
+.door h3 + p {
 	flex: 1;
 }
 
