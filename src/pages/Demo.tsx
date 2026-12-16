@@ -1,6 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { useTitle } from '@/components/ui';
 import { Wordmark } from '@/components/Wordmark';
 import { SIGN_UP_URL } from '@/config';
 import { AGENTS, AUDIT, CONVERSATIONS, DETAILS, KNOWLEDGE, KPIS, LEDGER, LEDGER_GLOSS, USAGE } from '@/demo/sample';
@@ -282,7 +281,11 @@ function Conversations() {
 					<tbody>
 						{CONVERSATIONS.map((c) => (
 							<tr key={c.id} data-selected={c.id === selectedId} onClick={() => setSelectedId(c.id)}>
-								<td className="report__td-mono">{c.time}</td>
+								<td className="report__td-mono">
+									<button type="button" className="report__row-btn" aria-pressed={c.id === selectedId}>
+										{c.time}
+									</button>
+								</td>
 								<td className="report__td-mono">{c.id}</td>
 								<td>{c.agent}</td>
 								<td>{c.channel}</td>
@@ -480,7 +483,6 @@ function Audit() {
 }
 
 export default function Demo() {
-	useTitle('Workspace report · sample data');
 
 	useEffect(() => window.scrollTo(0, 0), []);
 

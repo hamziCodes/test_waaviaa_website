@@ -1,14 +1,13 @@
 {
+  "trailingSlash": false,
   "redirects": [
-    { "source": "/for-developers", "destination": "/core", "permanent": true },
-    { "source": "/enterprise", "destination": "/shield", "permanent": true },
+    { "source": "/core", "destination": "/developers", "permanent": true },
+    { "source": "/for-developers", "destination": "/developers", "permanent": true },
+    { "source": "/shield", "destination": "/custom", "permanent": true },
+    { "source": "/enterprise", "destination": "/custom", "permanent": true },
     { "source": "/get-started", "destination": "/studio", "permanent": true },
-    { "source": "/login", "destination": "/studio", "permanent": true }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/"
-    }
+    { "source": "/sign-up", "destination": "/signup", "permanent": true },
+    { "source": "/sign-in", "destination": "/login", "permanent": true },
+    { "source": "/docs", "destination": "/developers/docs", "permanent": true }
   ]
 }

@@ -160,7 +160,7 @@ h3 .hl {
 }
 
 .nav__link[aria-current='page'] {
-	background: var(--c-lime);
+	background: var(--c-lilac-soft);
 }
 
 .nav__auth {
@@ -202,7 +202,10 @@ h3 .hl {
 		background: var(--ground);
 		border: 1px solid color-mix(in srgb, var(--rule) 25%, transparent);
 		border-radius: var(--r-lg);
-		box-shadow: 0 24px 48px -20px color-mix(in srgb, var(--c-aubergine) 40%, transparent);
+		/* The second shadow is the scrim: the page recedes behind the open menu. */
+		box-shadow:
+			0 24px 48px -20px color-mix(in srgb, var(--c-aubergine) 40%, transparent),
+			0 0 0 100vmax color-mix(in srgb, var(--c-aubergine) 45%, transparent);
 		padding: var(--space-4) var(--space-5) var(--space-6);
 		margin-top: 8px;
 		flex-direction: column;
@@ -370,17 +373,41 @@ h3 .hl {
 	max-width: clamp(36rem, 36vw, 54rem);
 }
 
-.page-head .disc {
-	--disc-size: clamp(120px, min(16vw, 30svh), 360px);
+/* A page opening is one screen: nothing from the next section peeks in. */
+.page-head {
+	min-height: 100vh;
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.page-head .voice {
+	width: clamp(260px, min(34vw, 64svh), 860px);
+	height: auto;
+	aspect-ratio: 600 / 650;
+	align-self: center;
+}
+
+.page-head__grid {
+	align-items: center;
 }
 
 @media (max-width: 720px) {
-	.page-head__grid {
-		grid-template-columns: 1fr;
+	.page-head {
+		justify-content: flex-start;
+		padding-top: calc(var(--nav-h) + 18px);
 	}
 
-	.page-head .disc {
-		display: none;
+	.page-head__grid {
+		grid-template-columns: 1fr;
+		gap: var(--space-4);
+		flex: 1;
+	}
+
+	.page-head .voice {
+		width: min(100%, 34svh);
+		justify-self: center;
 	}
 }
 
@@ -537,67 +564,62 @@ h3 .hl {
 	}
 }
 
-/* ---------- Disc device: lilac disc, two aubergine hairline rings ---------- */
-.disc {
-	--disc-size: 220px;
-	position: relative;
-	width: var(--disc-size);
-	height: var(--disc-size);
-	flex: none;
+/* ---------- The voice object ---------- */
+.voice {
+	display: block;
+	overflow: visible;
 }
 
-.disc__core {
-	position: absolute;
-	inset: 13%;
-	border-radius: 50%;
-	background: radial-gradient(circle at 32% 28%, #ddd0ff, var(--c-lilac) 52%, var(--c-lilac-deep));
-	box-shadow:
-		0 26px 44px -18px color-mix(in srgb, var(--c-aubergine) 45%, transparent),
-		inset 0 -14px 28px color-mix(in srgb, var(--c-aubergine) 18%, transparent),
-		inset 0 10px 22px rgba(255, 255, 255, 0.35);
+.voice__edge {
+	stroke: var(--c-aubergine);
+	stroke-width: 1.3;
+	vector-effect: non-scaling-stroke;
 }
 
-.disc::after {
-	content: '';
-	position: absolute;
-	width: 15px;
-	height: 15px;
-	border-radius: 50%;
-	background: var(--c-lime);
-	border: 2px solid var(--c-aubergine);
-	top: 4.5%;
-	left: 50%;
-	transform: translateX(-50%);
+.voice__glint {
+	fill: none;
+	stroke: #fff;
+	stroke-width: 3;
+	stroke-linecap: round;
+	opacity: 0.75;
 }
 
-.disc__ring {
-	position: absolute;
-	border-radius: 50%;
-	border: 1.5px solid var(--c-aubergine);
+.voice__ripple,
+.voice__burst {
+	fill: none;
+	stroke: var(--c-aubergine);
+	stroke-width: 1.6;
+	vector-effect: non-scaling-stroke;
+	opacity: 0;
 }
 
-.disc__ring--inner {
-	inset: 6%;
+.voice__burst {
+	stroke-width: 3;
+	stroke-dasharray: 16 14;
 }
 
-.disc__ring--outer {
-	inset: 0;
+.voice__rec {
+	fill: var(--c-red);
+	stroke: var(--c-aubergine);
+	stroke-width: 1.5;
 }
 
-/* ---------- Sticker (tilted lime) ---------- */
-.sticker {
+.voice__seal {
+	fill: none;
+	stroke: var(--c-aubergine);
+	stroke-width: 4;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ---------- Chip: designed microcopy ---------- */
+.chip {
 	display: inline-block;
-	background: var(--c-lime);
+	background: var(--panel);
 	color: var(--c-aubergine);
-	border-radius: 50px;
-	padding: 8px 18px;
-	font-family: var(--font-mono);
-	font-weight: 700;
-	font-size: var(--fs-label);
-	letter-spacing: var(--tracking-label);
-	text-transform: uppercase;
-	transform: rotate(-8deg);
-	white-space: nowrap;
+	border: 1.5px solid var(--c-aubergine);
+	border-radius: var(--radius-pill);
+	padding: 4px 14px;
 }
 
 /* ---------- Data table ---------- */
@@ -646,6 +668,60 @@ h3 .hl {
 
 .table td:first-child {
 	white-space: nowrap;
+}
+
+/* Phones: each row becomes its own card, every cell named. No sideways scroll. */
+@media (max-width: 640px) {
+	.table,
+	.table tbody,
+	.table tr,
+	.table td,
+	.table tbody th {
+		display: block;
+	}
+
+	.table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.table tbody tr {
+		padding-block: 10px;
+		border-bottom: 1px solid var(--rule);
+	}
+
+	.table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	.table td,
+	.table tbody th {
+		border: 0;
+		padding: 4px 14px;
+		text-align: left;
+	}
+
+	.table caption {
+		display: block;
+		padding-inline: 14px;
+	}
+
+	.table td:first-child {
+		white-space: normal;
+	}
+
+	.table [data-label]:not([data-label=''])::before {
+		content: attr(data-label);
+		display: block;
+		font-family: var(--font-mono);
+		font-size: var(--fs-label);
+		letter-spacing: var(--tracking-label);
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
 }
 
 /* ---------- Code block: deep-aubergine terminal ---------- */
@@ -879,7 +955,9 @@ h3 .hl {
 .footer__mark {
 	font-family: var(--font-display);
 	font-style: italic;
-	font-size: clamp(6rem, min(28vw, 42svh), 30rem);
+	/* Sized to the frame so the wordmark spans it edge to edge. */
+	font-size: min(42vw, 46rem);
+	justify-content: center;
 	line-height: 0.78;
 	letter-spacing: -0.04em;
 	margin-top: clamp(40px, 6vw, 72px);
@@ -1086,7 +1164,14 @@ h3 .hl {
 	top: 0.52em;
 	width: 9px;
 	height: 9px;
-	background: var(--c-lime);
+	background: var(--c-lilac);
 	border: 1.5px solid var(--c-aubergine);
 	border-radius: 50%;
+}
+
+@media (max-width: 640px) {
+	.notice {
+		flex-direction: column;
+		gap: var(--space-2);
+	}
 }

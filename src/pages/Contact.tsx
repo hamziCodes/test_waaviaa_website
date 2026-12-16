@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { PageHead, Section, useTitle } from '@/components/ui';
+import { PageHead, Section } from '@/components/ui';
 import { CONTACT_EMAIL, SIGN_UP_URL } from '@/config';
 
 const TOPICS = ['A custom deployment', 'Studio', 'The SDKs and API', 'Pricing', 'Something else'];
@@ -10,7 +10,6 @@ const TOPICS = ['A custom deployment', 'Studio', 'The SDKs and API', 'Pricing', 
  * The form only composes an email in the visitor's own mail app.
  */
 export default function Contact() {
-	useTitle('Contact');
 	const id = useId();
 	const [name, setName] = useState('');
 	const [org, setOrg] = useState('');
@@ -27,6 +26,7 @@ export default function Contact() {
 	return (
 		<>
 			<PageHead
+				voice="ring"
 				no="08"
 				kicker="Contact"
 				title={
@@ -44,7 +44,7 @@ export default function Contact() {
 							<form className="form" onSubmit={(e) => e.preventDefault()} aria-describedby={`${id}-note`}>
 								<div className="field">
 									<label htmlFor={`${id}-topic`}>Topic</label>
-									<select id={`${id}-topic`} value={topic} onChange={(e) => setTopic(e.target.value)}>
+									<select id={`${id}-topic`} name="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
 										{TOPICS.map((t) => (
 											<option key={t}>{t}</option>
 										))}
@@ -52,12 +52,13 @@ export default function Contact() {
 								</div>
 								<div className="field">
 									<label htmlFor={`${id}-name`}>Your name</label>
-									<input id={`${id}-name`} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+									<input id={`${id}-name`} name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
 								</div>
 								<div className="field">
 									<label htmlFor={`${id}-org`}>Organisation</label>
 									<input
 										id={`${id}-org`}
+										name="organization"
 										autoComplete="organization"
 										value={org}
 										onChange={(e) => setOrg(e.target.value)}
@@ -65,7 +66,7 @@ export default function Contact() {
 								</div>
 								<div className="field">
 									<label htmlFor={`${id}-msg`}>What should the agent handle?</label>
-									<textarea id={`${id}-msg`} value={message} onChange={(e) => setMessage(e.target.value)} />
+									<textarea id={`${id}-msg`} name="message" value={message} onChange={(e) => setMessage(e.target.value)} />
 								</div>
 								<div className="btn-row">
 									<a className="btn" href={href}>
@@ -127,7 +128,7 @@ export default function Contact() {
 						<h3>See the dashboard</h3>
 						<p>
 							<Link className="arrow-link" to="/demo">
-								Demo dashboard
+								Sample report
 							</Link>
 						</p>
 					</div>

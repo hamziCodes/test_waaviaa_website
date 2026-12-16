@@ -24,4 +24,4 @@ dist-ssr
 *.sw?
 
 # Full screenshot set from scripts/check-routes.mjs (key screens are committed)
-docs/design/stage4-screens/all/
+screens/

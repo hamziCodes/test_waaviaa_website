@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { CodeBlock, CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CodeBlock, CtaBand, PageHead, Section } from '@/components/ui';
 import { CLIENT_TS, MINT_CURL, PYTHON } from '@/content/code';
 import { SIGN_UP_URL } from '@/config';
 
@@ -15,10 +15,10 @@ const CAPABILITIES = [
 ];
 
 export default function Developers() {
-	useTitle('Developers');
 	return (
 		<>
 			<PageHead
+				voice="caller"
 				no="04"
 				kicker="Developers · SDKs and API"
 				title={

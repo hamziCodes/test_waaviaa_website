@@ -189,3 +189,10 @@ body {
 	background-size: auto, auto, 26px 26px;
 	background-attachment: fixed, fixed, fixed;
 }
+
+/* Past laptop size the whole rem system grows with the frame, to 1.25x at most. */
+@media (min-width: 1600px) {
+	html {
+		font-size: clamp(16px, min(0.83vw, 1.48vh), 20px);
+	}
+}

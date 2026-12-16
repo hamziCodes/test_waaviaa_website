@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { CodeBlock, useTitle } from '@/components/ui';
+import { CodeBlock } from '@/components/ui';
 import { CLIENT_TS, MINT_CURL, MINT_RESPONSE, MINT_SERVER_TS, PYTHON, REACT_TS } from '@/content/code';
 import { LANGUAGES, PROVIDERS } from '@/content/site';
 
@@ -52,7 +52,6 @@ function DocSection({ id, title, children }: { id: string; title: string; childr
 }
 
 export default function Docs() {
-	useTitle('Documentation');
 	return (
 		<div className="wrap docs">
 			<header className="docs__head">

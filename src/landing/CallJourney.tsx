@@ -58,7 +58,7 @@ function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 				<>
 					<div className="btn-row scene__ctas">
 						<Link className="btn btn--lime" to="/demo">
-							See the demo dashboard
+							Read a sample report
 						</Link>
 						<Link className="btn btn--ghost" to="/how-it-works">
 							How it works
@@ -69,19 +69,15 @@ function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 						English · Urdu · Arabic · Malay
 					</p>
 					<dl className="scene__stats">
-						<div>
-							<dt className="label">Turn latency</dt>
-							<dd>under 283 ms</dd>
-						</div>
-						<div>
-							<dt className="label">Interruption</dt>
-							<dd>barge-in, mid-sentence</dd>
-						</div>
-						<div>
-							<dt className="label">Failover</dt>
-							<dd>2 routes, every stage</dd>
-						</div>
-					</dl>
+							<div>
+								<dt className="label">Interruption</dt>
+								<dd>barge-in, mid-sentence</dd>
+							</div>
+							<div>
+								<dt className="label">After the call</dt>
+								<dd>transcript, summary, fields</dd>
+							</div>
+						</dl>
 				</>
 			) : null}
 		</>
@@ -122,7 +118,10 @@ function ScrollJourney() {
 			});
 			if (idx !== activeScene) {
 				activeScene = idx;
-				copyRefs.current.forEach((el, i) => el?.setAttribute('data-active', String(i === idx)));
+				copyRefs.current.forEach((el, i) => {
+					el?.setAttribute('data-active', String(i === idx));
+					el?.toggleAttribute('inert', i !== idx);
+				});
 				stationRefs.current.forEach((el, i) => {
 					if (!el) return;
 					el.dataset.state = i + 1 < idx ? 'done' : i + 1 === idx ? 'active' : 'next';
@@ -181,7 +180,7 @@ function ScrollJourney() {
 					key={s.id}
 					id={`scene-${s.id}`}
 					className="journey__anchor"
-					style={{ ['--at' as string]: s.from === 0 ? 0 : s.from + 0.035 }}
+					style={{ ['--at' as string]: s.from === 0 ? 0 : s.still }}
 				/>
 			))}
 			<div className="journey__stage" ref={stageRef} data-live="true">

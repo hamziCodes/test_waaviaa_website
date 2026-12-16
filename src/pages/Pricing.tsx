@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 import { SIGN_UP_URL } from '@/config';
 
 const METERS = [
@@ -11,10 +11,10 @@ const METERS = [
 ];
 
 export default function Pricing() {
-	useTitle('Pricing');
 	return (
 		<>
 			<PageHead
+				voice="record"
 				no="05"
 				kicker="Pricing"
 				title={
@@ -90,7 +90,7 @@ export default function Pricing() {
 						</p>
 						<ul className="plan__list">
 							<li>Everything in Core</li>
-							<li>Built and deployed with you, white-glove</li>
+							<li>Built and deployed with you</li>
 							<li>Self-hostable container images</li>
 							<li>Custom retention and data-residency terms</li>
 						</ul>

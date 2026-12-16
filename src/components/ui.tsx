@@ -1,28 +1,7 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { SIGN_UP_URL } from '@/config';
-
-/** Sets the document title for a route. */
-export function useTitle(title: string) {
-	useEffect(() => {
-		document.title = title ? `${title} — wavia` : 'wavia — a real-time voice AI engine';
-	}, [title]);
-}
-
-/** The C2 device: a solid lilac disc with two aubergine hairline rings. */
-export function Disc({ size, className = '', style }: { size?: string; className?: string; style?: CSSProperties }) {
-	return (
-		<div
-			className={`disc ${className}`}
-			style={{ ...(size ? ({ '--disc-size': size } as CSSProperties) : null), ...style }}
-			aria-hidden="true"
-		>
-			<span className="disc__ring disc__ring--outer" />
-			<span className="disc__ring disc__ring--inner" />
-			<span className="disc__core" />
-		</div>
-	);
-}
+import { VoiceStack, type VoiceMode } from '@/landing/VoiceStack';
 
 /** Issue-style page header: mono kicker row, large serif title, lead. */
 export function PageHead({
@@ -31,14 +10,15 @@ export function PageHead({
 	title,
 	lead,
 	aside,
-	disc = true,
+	voice = 'idle',
 }: {
 	no: string;
 	kicker: string;
 	title: ReactNode;
 	lead?: ReactNode;
 	aside?: ReactNode;
-	disc?: boolean;
+	/** Which call state the object shows on this page; false for none. */
+	voice?: VoiceMode | false;
 }) {
 	return (
 		<header className="page-head">
@@ -53,7 +33,7 @@ export function PageHead({
 						{lead ? <p className="page-head__lead">{lead}</p> : null}
 						{aside}
 					</div>
-					{disc ? <Disc /> : null}
+					{voice ? <VoiceStack mode={voice} /> : null}
 				</div>
 			</div>
 		</header>
@@ -182,7 +162,7 @@ export function Doors() {
 						Start building
 					</a>
 					<Link className="btn btn--ghost" to="/demo">
-						View the demo dashboard
+						Read a sample report
 					</Link>
 				</div>
 			</article>

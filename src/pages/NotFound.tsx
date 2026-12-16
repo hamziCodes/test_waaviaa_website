@@ -1,11 +1,11 @@
 import { Link } from 'react-router';
-import { PageHead, useTitle } from '@/components/ui';
+import { PageHead } from '@/components/ui';
 
 export default function NotFound() {
-	useTitle('Page not found');
 	return (
 		<>
 			<PageHead
+				voice="idle"
 				no="404"
 				kicker="Not found"
 				title={

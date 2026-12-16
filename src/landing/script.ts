@@ -42,7 +42,7 @@ export const SCRIPT: ScriptLine[] = [
 
 /** When the interruption annotation appears under the cut line. */
 export const BARGE_IN_AT = 0.535;
-/** When the booking sticker stamps onto the call. */
+/** When the slot is agreed. */
 export const STAMP_AT = 0.77;
 
 /** The record Studio keeps after the call: summary + extracted fields. */
@@ -94,7 +94,7 @@ export const SCENES: Scene[] = [
 		title: 'A call comes in.',
 		mark: 'in.',
 		body: 'Inbound calls arrive over Telnyx telephony and land on your published agent.',
-		still: 0.12,
+		still: 0.15,
 	},
 	{
 		id: 'conversation',
@@ -105,7 +105,7 @@ export const SCENES: Scene[] = [
 		title: 'It hears where you stop.',
 		mark: 'stop.',
 		body: 'Voice activity detection, streaming speech-to-text, a language model, then speech streamed back.',
-		still: 0.46,
+		still: 0.44,
 	},
 	{
 		id: 'interruption',
@@ -116,7 +116,7 @@ export const SCENES: Scene[] = [
 		title: 'Talk over it. It stops.',
 		mark: 'stops.',
 		body: 'Barge-in halts playback, and the agent keeps only the words the caller actually heard.',
-		still: 0.62,
+		still: 0.59,
 	},
 	{
 		id: 'booking',
@@ -127,7 +127,7 @@ export const SCENES: Scene[] = [
 		title: 'It finishes the job.',
 		mark: 'job.',
 		body: 'Your instructions and knowledge base keep the agent on task until the caller has an answer.',
-		still: 0.8,
+		still: 0.78,
 	},
 	{
 		id: 'record',
@@ -138,6 +138,6 @@ export const SCENES: Scene[] = [
 		title: 'Then it writes it down.',
 		mark: 'down.',
 		body: 'Each conversation keeps its transcript, a post-call summary and the fields you chose to extract.',
-		still: 1,
+		still: 0.99,
 	},
 ];

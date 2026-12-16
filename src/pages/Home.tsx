@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { CallJourney } from '@/landing/CallJourney';
-import { CtaBand, Doors, Section, useTitle } from '@/components/ui';
+import { CtaBand, Doors, Section } from '@/components/ui';
 import { Reveal } from '@/components/Reveal';
 import { PROVIDERS } from '@/content/site';
 import { SIGN_UP_URL } from '@/config';
@@ -40,7 +40,6 @@ const CONTROLS = [
 ];
 
 export default function Home() {
-	useTitle('');
 	return (
 		<>
 			<CallJourney />
@@ -70,7 +69,7 @@ export default function Home() {
 						))}
 					</ol>
 					<p className="label" style={{ marginTop: 24 }}>
-						Read bottom to top · each agent stage needs two routes, so a provider can fail over ·{' '}
+						Studio asks for two routes at each agent stage, so a provider can fail over ·{' '}
 						<Link to="/how-it-works">How it works</Link>
 					</p>
 				</div>

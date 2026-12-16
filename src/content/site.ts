@@ -21,7 +21,7 @@ export const FOOTER_COLUMNS: { title: string; links: NavItem[] }[] = [
 			{ label: 'Product', to: '/product' },
 			{ label: 'How it works', to: '/how-it-works' },
 			{ label: 'Studio', to: '/studio' },
-			{ label: 'Demo dashboard', to: '/demo' },
+			{ label: 'Sample report', to: '/demo' },
 		],
 	},
 	{

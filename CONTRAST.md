@@ -20,3 +20,9 @@ aubergine ink; red #E5484D is a recording dot only, never text.
 | Lilac label | Raised aubergine | 5.73:1 | pass |
 | Cream bone | Aubergine ink (buttons) | 16.03:1 | pass |
 | Lilac-deep #7A5BC4 | Cream bone (small numerals) | 4.72:1 | pass |
+## Added in the finalise pass
+
+| Text | On | Ratio | 4.5:1 |
+| --- | --- | --- | --- |
+| Aubergine ink #241332 | Lilac soft #E3DCFF (sample banner, current nav) | 13.13:1 | pass |
+| Amber ink #6B4E00 | Amber wash #FDF0D5 (report warning chip) | 6.85:1 | pass |

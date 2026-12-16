@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 
 const PRINCIPLES = [
 	{
@@ -25,10 +25,10 @@ const PRINCIPLES = [
 ];
 
 export default function About() {
-	useTitle('About');
 	return (
 		<>
 			<PageHead
+				voice="idle"
 				no="07"
 				kicker="About"
 				title={
@@ -83,7 +83,7 @@ export default function About() {
 					Contact
 				</Link>
 				<Link className="btn btn--ghost" to="/demo">
-					View the demo dashboard
+					Read a sample report
 				</Link>
 			</CtaBand>
 		</>

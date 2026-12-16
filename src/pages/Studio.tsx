@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 import { SIGN_UP_URL } from '@/config';
 
 function Frame({ title, children }: { title: string; children: ReactNode }) {
@@ -132,10 +132,10 @@ const ROLES = [
 ];
 
 export default function Studio() {
-	useTitle('Studio');
 	return (
 		<>
 			<PageHead
+				voice="booked"
 				no="03"
 				kicker="Studio · for business teams"
 				title={
@@ -150,7 +150,7 @@ export default function Studio() {
 							Sign up for Studio
 						</a>
 						<Link className="btn btn--ghost" to="/demo">
-							View the demo dashboard
+							Read a sample report
 						</Link>
 					</div>
 				}

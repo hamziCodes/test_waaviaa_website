@@ -1,0 +1,21 @@
+{
+	"origin": "https://wavia.hamzicodes.me",
+	"routes": {
+		"/": { "title": "wavia — a real-time voice AI engine", "description": "It picks up. It listens. A real-time voice engine for phone and web calls: interruptible, streaming, with English, Urdu, Arabic and Malay configured." },
+		"/product": { "title": "Product — wavia", "description": "One WebSocket pipeline for voice calls: voice activity detection, streaming speech-to-text, a language model, streamed speech and barge-in." },
+		"/how-it-works": { "title": "How it works — wavia", "description": "One voice call, step by step: from the opened session through speech, interruption and the record kept afterwards." },
+		"/studio": { "title": "Studio — wavia", "description": "Build a voice agent yourself: instructions, knowledge, browser testing, published versions and every conversation afterwards." },
+		"/developers": { "title": "Developers — wavia", "description": "Mint a session on your server and stream audio over the Wavia realtime protocol with the TypeScript or Python SDK." },
+		"/developers/docs": { "title": "Documentation — wavia", "description": "Wavia developer documentation: sessions, the realtime protocol, events and SDK usage." },
+		"/pricing": { "title": "Pricing — wavia", "description": "Studio $29 a month, Core $149 a month, Shield quoted. Five usage meters, visible in your workspace." },
+		"/custom": { "title": "Custom deployments — wavia", "description": "We scope the calls, build the voice agent, connect telephony and hand it over." },
+		"/about": { "title": "About — wavia", "description": "What Wavia is, what it does today and what it does not claim." },
+		"/contact": { "title": "Contact — wavia", "description": "Write to the Wavia team about a custom deployment, Studio, the SDKs or a quote." },
+		"/privacy": { "title": "Privacy — wavia", "description": "How the Wavia website handles your data and which data controls exist in the product." },
+		"/terms": { "title": "Terms — wavia", "description": "Terms for using the Wavia website, preview edition." },
+		"/demo": { "title": "Sample workspace report — wavia", "description": "A read-only report on a sample Wavia workspace: agents, conversations, knowledge, usage and audit log. Sample data only." },
+		"/signup": { "title": "Sign up — wavia", "description": "Studio sign-up status, and how to get access to Wavia." },
+		"/login": { "title": "Sign in — wavia", "description": "Where signing in to Wavia Studio happens." }
+	},
+	"notFound": { "title": "Page not found — wavia", "description": "There is no page at this address." }
+}

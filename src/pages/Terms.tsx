@@ -1,8 +1,6 @@
 import { Link } from 'react-router';
-import { useTitle } from '@/components/ui';
 
 export default function Terms() {
-	useTitle('Terms');
 	return (
 		<article className="wrap legal">
 			<header className="docs__head">
@@ -31,7 +29,7 @@ export default function Terms() {
 
 				<h2>2. Demos and sample data</h2>
 				<p>
-					The call shown on the home page is a scripted demo with no audio. The dashboard at <Link to="/demo">/demo</Link>{' '}
+					The call shown on the home page is a scripted demo with no audio. The sample report at <Link to="/demo">/demo</Link>{' '}
 					uses sample data. Neither is a recording of a real call, a measurement of the engine or a statement about any
 					customer.
 				</p>

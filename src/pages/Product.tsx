@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 import { LANGUAGES, PROVIDERS } from '@/content/site';
 import { SIGN_UP_URL } from '@/config';
 
 export default function Product() {
-	useTitle('Product');
 	return (
 		<>
 			<PageHead
+				voice="agent"
 				no="01"
 				kicker="Product"
 				title={

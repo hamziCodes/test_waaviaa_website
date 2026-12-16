@@ -215,3 +215,26 @@
 		display: none;
 	}
 }
+
+.handoff__note {
+	margin-top: var(--space-5);
+	text-transform: none;
+	overflow-wrap: anywhere;
+}
+
+.handoff__switch {
+	margin-top: var(--space-3);
+}
+
+.handoff__object .voice {
+	display: block;
+	width: clamp(240px, min(32vw, 62svh), 720px);
+	aspect-ratio: 600 / 650;
+}
+
+@media (max-width: 640px) {
+	.handoff__object .voice {
+		width: min(70vw, 34svh);
+		margin-inline: auto;
+	}
+}

@@ -5,8 +5,7 @@
  *
  * Serves dist/ with `vite preview`, then for every route and width checks:
  * no console errors or page errors, no horizontal scroll, exactly one <h1>.
- * Screenshots go to docs/design/stage4-screens/ (full set under all/, which
- * is gitignored). Set PW_CHROMIUM to a Chromium executable if Playwright's
+ * Screenshots go to screens/ (gitignored). Set PW_CHROMIUM to a Chromium executable if Playwright's
  * own browser download is not installed.
  */
 import { mkdirSync, existsSync } from 'node:fs';
@@ -17,8 +16,8 @@ import { preview } from 'vite';
 import { chromium } from 'playwright';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const outAll = join(root, 'docs/design/stage4-screens/all');
-const outKey = join(root, 'docs/design/stage4-screens');
+const outAll = join(root, 'screens/all');
+const outKey = join(root, 'screens');
 mkdirSync(outAll, { recursive: true });
 
 const ROUTES = [

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 import { LANGUAGES } from '@/content/site';
 
 const STEPS = [
@@ -26,12 +26,12 @@ const STEPS = [
 ];
 
 export default function Custom() {
-	useTitle('Custom deployments');
 	return (
 		<>
 			<PageHead
+				voice="agent"
 				no="06"
-				kicker="Custom · enterprise and white-glove"
+				kicker="Custom · we build it with you"
 				title={
 					<>
 						We build it <span className="hl">with</span> you.

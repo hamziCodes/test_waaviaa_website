@@ -1,8 +1,6 @@
 import { Link } from 'react-router';
-import { useTitle } from '@/components/ui';
 
 export default function Privacy() {
-	useTitle('Privacy');
 	return (
 		<article className="wrap legal">
 			<header className="docs__head">
@@ -39,7 +37,7 @@ export default function Privacy() {
 						account data.
 					</li>
 					<li>
-						The demo dashboard at <Link to="/demo">/demo</Link> shows sample data only. It makes no network calls to the
+						The sample report at <Link to="/demo">/demo</Link> shows sample data only. It makes no network calls to the
 						engine and records nothing.
 					</li>
 					<li>

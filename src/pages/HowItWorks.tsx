@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { CtaBand, PageHead, Section, useTitle } from '@/components/ui';
+import { CtaBand, PageHead, Section } from '@/components/ui';
 
 const STEPS = [
 	{
@@ -62,10 +62,10 @@ const STEPS = [
 ];
 
 export default function HowItWorks() {
-	useTitle('How it works');
 	return (
 		<>
 			<PageHead
+				voice="barge"
 				no="02"
 				kicker="How it works"
 				title={
