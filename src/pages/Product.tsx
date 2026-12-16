@@ -31,7 +31,7 @@ export default function Product() {
 							<tr>
 								<th scope="col">Stage</th>
 								<th scope="col">What it does</th>
-								<th scope="col">Providers</th>
+								<th scope="col">Candidate providers</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -108,8 +108,8 @@ export default function Product() {
 			<Section
 				id="languages"
 				label="03 · Languages"
-				title="Four languages configured."
-				intro="The engine is configured for the languages below. A session can request a language and a voice when it is created."
+				title="Four languages by design."
+				intro="The engine is designed for the languages below. A session can request a language and a voice when it is created."
 			>
 				<ul className="cols" role="list" style={{ ['--cols' as string]: 4 }}>
 					{LANGUAGES.map((l, i) => (
@@ -125,13 +125,13 @@ export default function Product() {
 				id="channels"
 				label="04 · Where calls come from"
 				title="Phone lines and the browser."
-				intro="The same agent can answer a phone call or a web session."
+				intro="The same agent is designed to answer a phone call or a web session."
 			>
 				<div className="cols" style={{ ['--cols' as string]: 3 }}>
 					<div>
 						<span className="label">Telephony</span>
-						<h3>Telnyx</h3>
-						<p>Inbound calls to your number, and controlled single outbound calls.</p>
+						<h3>Phone (planned)</h3>
+						<p>Inbound calls to your number and controlled single outbound calls, with Telnyx as the candidate carrier.</p>
 					</div>
 					<div>
 						<span className="label">Web</span>
@@ -153,7 +153,7 @@ export default function Product() {
 				id="providers"
 				label="05 · Providers"
 				title="Your choice of models, with failover."
-				intro="Each stage draws from a provider catalogue. Agents need two routes per stage, so a stage can fail over to its second route."
+				intro="Designed for two provider routes per stage, so a stage can fail over. The providers below are candidates, not yet locked in."
 			>
 				<dl className="facts">
 					<dt className="label">Speech-to-text</dt>

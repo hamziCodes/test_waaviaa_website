@@ -32,7 +32,7 @@ const TOUR = [
 		label: '01 · Agents',
 		title: 'Build an agent, then publish a version.',
 		body: [
-			'An agent holds its instructions, language and voice, and its provider routes — two per stage, for failover.',
+			'An agent holds its instructions, language and voice, and its provider routes — designed for two per stage, for failover.',
 			'Publishing creates a version. Published versions are immutable, so what is answering your calls today does not change while you edit tomorrow’s.',
 		],
 		frame: (
@@ -80,12 +80,12 @@ const TOUR = [
 		label: '04 · Channels',
 		title: 'Put it on a line, or on a page.',
 		body: [
-			'Connect a Telnyx number for inbound calls, place controlled single outbound calls, or embed the agent in your own web app with the SDK and a server-minted session token.',
+			'Phone calling is planned, with Telnyx as the candidate carrier, for inbound and controlled single outbound calls. Or embed the agent in your own web app with the SDK and a server-minted session token.',
 		],
 		frame: (
 			<Frame title="Channels">
-				<Row k="Telephony" v="Telnyx · inbound" />
-				<Row k="Outbound" v="Single, controlled calls" />
+				<Row k="Telephony" v="Planned · inbound" />
+				<Row k="Outbound" v="Planned · single calls" />
 				<Row k="Web" v="SDK · server-minted token" />
 			</Frame>
 		),

@@ -23,5 +23,5 @@ export const SIGN_UP_URL = HAS_STUDIO ? `${STUDIO_URL}/sign-up` : '/signup';
 export const SIGN_IN_URL = HAS_STUDIO ? `${STUDIO_URL}/sign-in` : '/login';
 
 export const CONTACT_EMAIL = (
-	(import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'hamza@vertexdevstudio.tech'
+	(import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || 'contact@hamzicodes.me'
 ).trim();

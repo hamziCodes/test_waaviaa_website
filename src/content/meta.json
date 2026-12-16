@@ -1,7 +1,7 @@
 {
 	"origin": "https://wavia.hamzicodes.me",
 	"routes": {
-		"/": { "title": "wavia — a real-time voice AI engine", "description": "It picks up. It listens. A real-time voice engine for phone and web calls: interruptible, streaming, with English, Urdu, Arabic and Malay configured." },
+		"/": { "title": "wavia — a real-time voice AI engine", "description": "It picks up. It listens. A real-time voice engine for phone and web calls: interruptible, streaming, designed for English, Urdu, Arabic and Malay." },
 		"/product": { "title": "Product — wavia", "description": "One WebSocket pipeline for voice calls: voice activity detection, streaming speech-to-text, a language model, streamed speech and barge-in." },
 		"/how-it-works": { "title": "How it works — wavia", "description": "One voice call, step by step: from the opened session through speech, interruption and the record kept afterwards." },
 		"/studio": { "title": "Studio — wavia", "description": "Build a voice agent yourself: instructions, knowledge, browser testing, published versions and every conversation afterwards." },

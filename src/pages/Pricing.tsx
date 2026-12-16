@@ -59,18 +59,18 @@ export default function Pricing() {
 						</p>
 					</div>
 					<div className="door">
-						<span className="label">Core · live phone lines</span>
+						<span className="label">Core · phone lines</span>
 						<p className="plan__price">
 							$149<span> / month</span>
 						</p>
 						<p>
-							For a real phone number your customers already call. Inbound and outbound agents on telephony, with a
-							backup provider at every stage so one failure never drops a call.
+							For a phone number your customers already call. Inbound and outbound phone agents are planned, designed
+							with a backup provider at every stage.
 						</p>
 						<ul className="plan__list">
 							<li>Everything in Studio</li>
-							<li>Phone agents via Telnyx (Twilio on request)</li>
-							<li>Two routes per stage — automatic failover</li>
+							<li>Phone agents (planned; Telnyx is the candidate carrier)</li>
+							<li>Designed for two routes per stage, with failover</li>
 							<li>Retention controls, legal hold, audit log</li>
 						</ul>
 						<p>

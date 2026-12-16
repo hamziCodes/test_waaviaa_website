@@ -65,8 +65,8 @@ function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 						</Link>
 					</div>
 					<p className="label scene__langs">
-						<span className="visually-hidden">Languages configured in the engine: </span>
-						English · Urdu · Arabic · Malay
+						<span className="visually-hidden">Planned languages: </span>
+						Planned · English · Urdu · Arabic · Malay
 					</p>
 					<dl className="scene__stats">
 							<div>

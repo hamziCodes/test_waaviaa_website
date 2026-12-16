@@ -53,7 +53,7 @@ export default function About() {
 					</div>
 					<div className="prose">
 						<p>
-							It is configured for English, Urdu, Arabic and Malay, answers phone calls through Telnyx, and ships as
+							It is designed for English, Urdu, Arabic and Malay, plans phone calls with Telnyx as the candidate carrier, and ships as
 							self-hostable container images.
 						</p>
 						<p>

@@ -77,7 +77,7 @@ function Summary() {
 						</li>
 						<li>
 							<strong>One draft cannot publish.</strong> The After-hours line has only one voice route, and an agent
-							needs two at every stage so a call survives a provider failing.
+							is designed to need two at every stage so a call can survive a provider failing.
 						</li>
 						<li>
 							<strong>Usage is at 41% of the session allowance</strong> for this period, with every meter inside its
@@ -245,7 +245,7 @@ function Agents() {
 				</table>
 			</div>
 			<p className="report__para">
-				An agent needs <strong>2 routes at every stage</strong> so a call survives one provider failing. The
+				An agent is designed to need <strong>2 routes at every stage</strong> so a call can survive one provider failing. The
 				After-hours line is at 2 · 2 · 1 — one voice route short — so it stays a draft. Published versions are
 				immutable; edits ship as a new version.
 			</p>

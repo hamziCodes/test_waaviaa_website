@@ -16,7 +16,7 @@ const STEPS = [
 	{
 		no: '03',
 		title: 'Connect',
-		body: 'We connect telephony through Telnyx for inbound calls, or embed the agent in your web product with the SDK.',
+		body: 'We plan inbound phone calls with Telnyx as the candidate carrier, or embed the agent in your web product with the SDK.',
 	},
 	{
 		no: '04',
@@ -75,9 +75,9 @@ export default function Custom() {
 					<dt className="label">Provider keys</dt>
 					<dd>Use your own speech-to-text, language-model and text-to-speech keys. They are stored encrypted.</dd>
 					<dt className="label">Telephony</dt>
-					<dd>Telnyx inbound calls and controlled single outbound calls.</dd>
+					<dd>Planned: inbound calls and controlled single outbound calls, with Telnyx as the candidate carrier.</dd>
 					<dt className="label">Languages</dt>
-					<dd>Configured for {LANGUAGES.join(', ')}.</dd>
+					<dd>Designed for {LANGUAGES.join(', ')}.</dd>
 				</dl>
 			</Section>
 

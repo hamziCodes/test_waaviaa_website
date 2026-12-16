@@ -11,7 +11,7 @@ const CAPABILITIES = [
 	['Barge-in', 'Interruptions stop playback; played-text commits record exactly what the caller heard.'],
 	['Token expiry', 'The worker signals session.token_expiring before expiry; your backend can refresh.'],
 	['Text turns', 'Send a text turn instead of audio — useful for tests and accessibility.'],
-	['Provider choice', 'Agents route each stage through the provider catalogue, two routes per stage.'],
+	['Provider choice', 'Agents route each stage through candidate providers, designed for two routes per stage.'],
 ];
 
 export default function Developers() {

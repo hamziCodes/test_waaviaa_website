@@ -93,7 +93,7 @@ export const SCENES: Scene[] = [
 		label: '01 — The ring',
 		title: 'A call comes in.',
 		mark: 'in.',
-		body: 'Inbound calls arrive over Telnyx telephony and land on your published agent.',
+		body: 'An inbound call lands on your published agent. Phone lines are planned, with Telnyx as the candidate carrier.',
 		still: 0.15,
 	},
 	{

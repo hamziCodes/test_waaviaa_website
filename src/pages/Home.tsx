@@ -16,19 +16,19 @@ const FLOORS = [
 		tag: 'STT',
 		title: 'Turns speech into text, as it arrives.',
 		body: 'Streaming speech-to-text produces partial and final transcripts while the caller is still speaking.',
-		who: PROVIDERS.stt.join(' · '),
+		who: 'Candidates: ' + PROVIDERS.stt.join(' · '),
 	},
 	{
 		tag: 'LLM',
 		title: 'Decides what to say.',
 		body: 'A language model answers from your agent’s instructions and knowledge base.',
-		who: PROVIDERS.llm.join(' · '),
+		who: 'Candidates: ' + PROVIDERS.llm.join(' · '),
 	},
 	{
 		tag: 'TTS',
 		title: 'Speaks back — and stops when you do.',
 		body: 'Speech is streamed as it is generated. A barge-in clears playback and commits only the text that was played.',
-		who: PROVIDERS.tts.join(' · '),
+		who: 'Candidates: ' + PROVIDERS.tts.join(' · '),
 	},
 ];
 
@@ -69,7 +69,7 @@ export default function Home() {
 						))}
 					</ol>
 					<p className="label" style={{ marginTop: 24 }}>
-						Studio asks for two routes at each agent stage, so a provider can fail over ·{' '}
+						Designed for two routes at each agent stage, so a provider can fail over ·{' '}
 						<Link to="/how-it-works">How it works</Link>
 					</p>
 				</div>

@@ -49,9 +49,10 @@ export const FOOTER_COLUMNS: { title: string; links: NavItem[] }[] = [
 	},
 ];
 
-/** Languages configured in the engine. A configuration fact, not a quality claim. */
+/** Languages the engine is designed to support. Planned, not a tested or live claim. */
 export const LANGUAGES = ['English', 'Urdu', 'Arabic', 'Malay'] as const;
 
+/** Candidate providers. None is locked in yet. */
 export const PROVIDERS = {
 	stt: ['Gladia', 'Deepgram'],
 	llm: ['Groq', 'Gemini', 'OpenAI'],

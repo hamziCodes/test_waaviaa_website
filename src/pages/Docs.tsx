@@ -241,8 +241,8 @@ export default function Docs() {
 
 					<DocSection id="providers" title="Providers and failover">
 						<p>
-							Each agent routes speech-to-text, the language model and text-to-speech through the provider catalogue,
-							with two routes per stage so a stage can fail over.
+							Each agent is designed to route speech-to-text, the language model and text-to-speech through two routes per
+							stage, so a stage can fail over. The providers below are candidates and are not locked in yet.
 						</p>
 						<dl className="facts">
 							<dt className="label">Speech-to-text</dt>
@@ -257,15 +257,15 @@ export default function Docs() {
 
 					<DocSection id="languages" title="Languages">
 						<p>
-							The engine is configured for {LANGUAGES.slice(0, -1).join(', ')} and {LANGUAGES[LANGUAGES.length - 1]}. A
+							The engine is designed for {LANGUAGES.slice(0, -1).join(', ')} and {LANGUAGES[LANGUAGES.length - 1]}. A
 							mint request may ask for a language with the <code>language</code> field.
 						</p>
 					</DocSection>
 
 					<DocSection id="telephony" title="Telephony">
 						<p>
-							Phone calls run through Telnyx: inbound calls to a connected number, and controlled single outbound calls.
-							Telephony is set up from Studio’s channels page; the same published agent can serve phone and web.
+							Phone calling is planned, with Telnyx as the candidate carrier: inbound calls to a connected number, and
+							controlled single outbound calls. It is designed to be set up from Studio’s channels page, where the same published agent can serve phone and web.
 						</p>
 					</DocSection>
 

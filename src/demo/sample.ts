@@ -43,7 +43,7 @@ export const AGENTS = [
 		language: 'English, Urdu',
 		routes: '2 · 2 · 2',
 		status: 'Live',
-		channel: 'Telnyx · inbound',
+		channel: 'Phone · inbound',
 		description: 'Answers the clinic phone line, books appointments and takes messages.',
 	},
 	{
@@ -67,9 +67,9 @@ export const AGENTS = [
 ];
 
 export const CONVERSATIONS = [
-	{ id: 'C-1048', time: '09:41', agent: 'Clinic reception', channel: 'Telnyx · inbound', outcome: 'Appointment requested', minutes: '2:41', status: 'Completed' },
+	{ id: 'C-1048', time: '09:41', agent: 'Clinic reception', channel: 'Phone · inbound', outcome: 'Appointment requested', minutes: '2:41', status: 'Completed' },
 	{ id: 'C-1047', time: '09:12', agent: 'Service desk', channel: 'Web · SDK', outcome: 'Opening hours answered', minutes: '0:58', status: 'Completed' },
-	{ id: 'C-1046', time: '08:56', agent: 'Clinic reception', channel: 'Telnyx · inbound', outcome: 'Message taken', minutes: '1:37', status: 'Completed' },
+	{ id: 'C-1046', time: '08:56', agent: 'Clinic reception', channel: 'Phone · inbound', outcome: 'Message taken', minutes: '1:37', status: 'Completed' },
 	{ id: 'C-1045', time: '08:31', agent: 'Service desk', channel: 'Browser test', outcome: 'Test call', minutes: '0:44', status: 'Test' },
 ];
 

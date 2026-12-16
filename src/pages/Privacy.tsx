@@ -56,7 +56,7 @@ export default function Privacy() {
 				</ul>
 				<p>
 					To produce speech recognition, replies and speech, the engine sends audio or text to the speech-to-text,
-					language-model and text-to-speech providers configured for the agent. The provider catalogue is Gladia and
+					language-model and text-to-speech providers configured for the agent. The candidate providers, not yet locked in, are Gladia and
 					Deepgram (speech-to-text), Groq, Gemini and OpenAI (language model), and Uplift, ElevenLabs and Cartesia
 					(text-to-speech).
 				</p>

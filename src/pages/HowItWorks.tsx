@@ -6,7 +6,7 @@ const STEPS = [
 		no: '01',
 		title: 'A session is opened.',
 		body: [
-			'A phone call arrives on a Telnyx number, or your web app asks for a session. For web sessions your server calls the control plane with a tenant API key and receives a short-lived, single-use token plus the WebSocket address. Only that token goes to the browser.',
+			'A phone call arrives (planned, with Telnyx as the candidate carrier), or your web app asks for a session. For web sessions your server calls the control plane with a tenant API key and receives a short-lived, single-use token plus the WebSocket address. Only that token goes to the browser.',
 			'The session runs a published version of the agent. Published versions are immutable: editing the agent creates a new version rather than changing the one a call is using.',
 		],
 		events: ['protocol.hello', 'session.ready'],
@@ -101,11 +101,11 @@ export default function HowItWorks() {
 				id="failover"
 				label="Resilience"
 				title="Two routes for every stage."
-				intro="An agent is configured with two provider routes per stage — speech-to-text, language model and text-to-speech — so a stage can fail over to its second route."
+				intro="An agent is designed to have two provider routes per stage — speech-to-text, language model and text-to-speech — so a stage can fail over to its second route."
 			>
 				<div className="prose">
 					<p>
-						Routes are chosen from the provider catalogue: Gladia or Deepgram for speech-to-text; Groq, Gemini or OpenAI
+						Candidate providers, not yet locked in: Gladia or Deepgram for speech-to-text; Groq, Gemini or OpenAI
 						for the language model; Uplift, ElevenLabs or Cartesia for text-to-speech. Tenants can bring their own provider
 						keys, which are stored encrypted.
 					</p>
