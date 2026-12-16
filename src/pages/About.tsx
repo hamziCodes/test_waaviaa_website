@@ -29,7 +29,6 @@ export default function About() {
 		<>
 			<PageHead
 				voice="idle"
-				no="07"
 				kicker="About"
 				title={
 					<>
@@ -39,7 +38,7 @@ export default function About() {
 				lead="Wavia is a real-time voice AI engine and the Studio around it: a way for businesses and developers to put an agent on a phone line or a web page that holds a real conversation."
 			/>
 
-			<Section id="what" label="01 · What Wavia is" title="An engine, a studio, two SDKs.">
+			<Section id="what" label="What Wavia is" title="An engine, a studio, two SDKs." intro="The three things Wavia is made of, and what each is for.">
 				<div className="split">
 					<div className="prose">
 						<p>
@@ -64,7 +63,7 @@ export default function About() {
 				</div>
 			</Section>
 
-			<Section id="principles" label="02 · How we work" title="Four rules we keep.">
+			<Section id="principles" label="How we work" title="Four rules we keep." intro="How we decide what to say and what to build.">
 				<ul className="ledger" role="list">
 					{PRINCIPLES.map((p) => (
 						<li key={p.no}>

@@ -4,10 +4,9 @@ export default function Privacy() {
 	return (
 		<article className="wrap legal">
 			<header className="docs__head">
-				<div className="page-head__kicker">
-					<p className="label">Legal · Privacy</p>
-					<p className="label">Preview edition · November 2026</p>
-				</div>
+				<p className="kicker">
+					Legal · Privacy · Preview edition · November 2026
+				</p>
 				<h1>Privacy</h1>
 				<p className="page-head__lead">
 					How this website handles your data, and the data controls in the Wavia product. Plain statements of fact; no

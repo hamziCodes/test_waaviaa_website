@@ -73,6 +73,9 @@ export default function AuthHandoff({ kind }: { kind: 'sign-up' | 'sign-in' }) {
 						Back to the site
 					</Link>
 					<span className="label">© 2026 Wavia</span>
+					<span className="label">
+						Built by <a href="https://hamzicodes.me">hamziCodes</a>
+					</span>
 				</footer>
 			</div>
 		</>

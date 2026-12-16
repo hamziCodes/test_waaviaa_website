@@ -30,7 +30,6 @@ export default function Custom() {
 		<>
 			<PageHead
 				voice="agent"
-				no="06"
 				kicker="Custom · we build it with you"
 				title={
 					<>
@@ -47,7 +46,7 @@ export default function Custom() {
 				}
 			/>
 
-			<Section id="process" label="01 · How it runs" title="Four steps, in order.">
+			<Section id="process" label="How it runs" title="Four steps, in order." intro="What happens when we build your voice agent with you.">
 				<ol className="ledger" role="list">
 					{STEPS.map((s) => (
 						<li key={s.no}>
@@ -63,7 +62,7 @@ export default function Custom() {
 
 			<Section
 				id="deployment"
-				label="02 · Where it runs"
+				label="Where it runs"
 				title="Hosted, or on your infrastructure."
 				intro="The engine ships as self-hostable container images."
 			>
@@ -83,7 +82,7 @@ export default function Custom() {
 
 			<Section
 				id="governance"
-				label="03 · Governance"
+				label="Governance"
 				title="Controls your compliance team can use."
 				intro="We describe controls, not certificates. These exist in the product today."
 			>

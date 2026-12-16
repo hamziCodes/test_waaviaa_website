@@ -19,7 +19,6 @@ export default function Developers() {
 		<>
 			<PageHead
 				voice="caller"
-				no="04"
 				kicker="Developers · SDKs and API"
 				title={
 					<>
@@ -39,7 +38,7 @@ export default function Developers() {
 				}
 			/>
 
-			<Section id="shape" label="01 · The shape" title="Three moves." intro="Secrets stay on your server; the browser gets a token that expires.">
+			<Section id="shape" label="The shape" title="Three moves." intro="Secrets stay on your server; the browser gets a token that expires.">
 				<ol className="cols" role="list">
 					<li>
 						<span className="label">Server</span>
@@ -65,7 +64,7 @@ export default function Developers() {
 				</ol>
 			</Section>
 
-			<Section id="quickstart" label="02 · Quickstart" title="From mint to first turn.">
+			<Section id="quickstart" label="Quickstart" title="From mint to first turn." intro="Copy these to open your first voice session.">
 				<div className="code-stack">
 					<CodeBlock label="1 · Mint on your server (curl)" code={MINT_CURL} />
 					<CodeBlock label="2 · Connect from the browser (TypeScript)" code={CLIENT_TS} />
@@ -77,7 +76,7 @@ export default function Developers() {
 				</p>
 			</Section>
 
-			<Section id="sdks" label="03 · SDKs" title="Two SDKs, one protocol.">
+			<Section id="sdks" label="SDKs" title="Two SDKs, one protocol." intro="Client libraries for TypeScript and Python.">
 				<div className="table-wrap">
 					<table className="table">
 						<caption className="label">Client SDKs</caption>
@@ -121,7 +120,7 @@ export default function Developers() {
 				</div>
 			</Section>
 
-			<Section id="capabilities" label="04 · Capabilities" title="What the protocol gives you.">
+			<Section id="capabilities" label="Capabilities" title="What the protocol gives you." intro="The features your app gets over one connection.">
 				<dl className="facts">
 					{CAPABILITIES.map(([k, v]) => (
 						<div key={k} style={{ display: 'contents' }}>

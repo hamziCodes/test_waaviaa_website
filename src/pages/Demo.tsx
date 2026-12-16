@@ -545,6 +545,9 @@ export default function Demo() {
 							Studio tour
 						</Link>
 					</div>
+						<p className="label" style={{ marginTop: 24 }}>
+							Built by <a href="https://hamzicodes.me">hamziCodes</a>
+						</p>
 					<p className="report__rail-note">
 						The working dashboard lives in Studio. This report is the read-only preview for visitors.
 					</p>

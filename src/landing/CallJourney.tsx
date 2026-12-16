@@ -51,7 +51,7 @@ function Title({ scene, as: Tag }: { scene: Scene; as: 'h1' | 'h2' }) {
 function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 	return (
 		<>
-			<p className="label scene__label">{scene.label}</p>
+			<p className="kicker scene__label">{scene.label}</p>
 			<Title scene={scene} as={index === 0 ? 'h1' : 'h2'} />
 			<p className="scene__body">{scene.body}</p>
 			{index === 0 ? (
@@ -60,24 +60,20 @@ function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 						<Link className="btn btn--lime" to="/demo">
 							Read a sample report
 						</Link>
-						<Link className="btn btn--ghost" to="/how-it-works">
-							How it works
-						</Link>
+						<a className="btn btn--ghost" href="#in-short">
+							Skip to the facts
+						</a>
 					</div>
-					<p className="label scene__langs">
-						<span className="visually-hidden">Planned languages: </span>
-						Planned · English · Urdu · Arabic · Malay
-					</p>
 					<dl className="scene__stats">
-							<div>
-								<dt className="label">Interruption</dt>
-								<dd>barge-in, mid-sentence</dd>
-							</div>
-							<div>
-								<dt className="label">After the call</dt>
-								<dd>transcript, summary, fields</dd>
-							</div>
-						</dl>
+						<div>
+							<dt>Who it’s for</dt>
+							<dd>Businesses that take calls, and developers adding voice to an app.</dd>
+						</div>
+						<div>
+							<dt>On a call</dt>
+							<dd>It answers, follows your instructions and saves a record.</dd>
+						</div>
+					</dl>
 				</>
 			) : null}
 		</>

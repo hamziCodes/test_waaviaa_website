@@ -3,8 +3,9 @@
  *
  * One accent, one job each: lime = action/highlight only, lilac = voice
  * (orb, live states), red = recording/live dot only. Dark surfaces are
- * deep aubergine — clearly purple, derived from the palette, never a
- * near-black slab. Text pairs are checked in CONTRAST.md.
+ * a mid-deep plum — clearly purple at a glance, derived
+ * from the palette, never a near-black slab. #241332 is ink for text only,
+ * never a fill. Text pairs are checked in CONTRAST.md.
  *
  * Fluid system: container, display type, spacing and the orb grow with
  * vw+svh past 1440px with no hard cap leaving dead sides on big screens;
@@ -13,9 +14,10 @@
 :root {
 	/* Brand palette — primitive layer */
 	--c-aubergine: #241332;
-	--c-aubergine-deep: #2e1a42;
-	--c-aubergine-raised: #3d2560;
-	--c-aubergine-line: #553a7d;
+	--c-aubergine-deep: #3d2560;
+	--c-aubergine-raised: #4b2f77;
+	--c-aubergine-line: #6b4a9e;
+	--c-tint: #f0eafb;
 	--c-lime: #c6f24e;
 	--c-lilac: #b3a1f7;
 	--c-lilac-soft: #e3dcff;
@@ -29,7 +31,10 @@
 	--ground: var(--c-bone);
 	--ink: var(--c-aubergine);
 	--ink-soft: #4a3a5c;
-	--rule: var(--c-aubergine);
+	/* Three kinds of line, never alike: a row separator (--rule), a card
+	 * edge (--edge), and a section break, which is a change of surface. */
+	--rule: color-mix(in srgb, var(--c-aubergine) 12%, transparent);
+	--edge: color-mix(in srgb, var(--c-aubergine) 24%, transparent);
 	--highlight: var(--c-lime);
 	--block: var(--c-lilac);
 	--panel: var(--c-studio-paper);

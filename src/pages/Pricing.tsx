@@ -15,7 +15,6 @@ export default function Pricing() {
 		<>
 			<PageHead
 				voice="record"
-				no="05"
 				kicker="Pricing"
 				title={
 					<>
@@ -35,7 +34,7 @@ export default function Pricing() {
 				}
 			/>
 
-			<Section id="plans" label="01 · Plans" title="Pick a size. Change it when you grow.">
+			<Section id="plans" label="Plans" title="Pick a size. Change it when you grow." intro="Three plans: build it yourself, add phone lines, or have it built for you.">
 				<div className="doors">
 					<div className="door">
 						<span className="label">Studio · self-serve</span>
@@ -105,7 +104,7 @@ export default function Pricing() {
 
 			<Section
 				id="meters"
-				label="02 · What is metered"
+				label="What is metered"
 				title="Five meters, all visible to you."
 				intro="These are the usage meters in the product. Studio shows your usage against your workspace limits."
 			>
@@ -130,7 +129,7 @@ export default function Pricing() {
 				</div>
 			</Section>
 
-			<Section id="ways" label="03 · Ways to work" title="Three doors, one engine.">
+			<Section id="ways" label="Ways to work" title="Three doors, one engine." intro="How paying works for each way of using Wavia.">
 				<div className="cols">
 					<div>
 						<span className="label">Custom</span>
@@ -165,7 +164,7 @@ export default function Pricing() {
 				</div>
 			</Section>
 
-			<Section id="faq" label="04 · Questions" title="Straight answers.">
+			<Section id="faq" label="Questions" title="Straight answers." intro="Common questions about plans, trials and hosting.">
 				<div className="faq">
 					<details>
 						<summary>What do the plans include beyond the monthly price?</summary>

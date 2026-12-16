@@ -3,7 +3,7 @@
 /* ---------- Scroller + sticky stage ---------- */
 .journey {
 	position: relative;
-	height: 500vh;
+	height: 440vh;
 }
 
 .journey__anchor {
@@ -51,9 +51,7 @@
 }
 
 .scene__label {
-	border-top: var(--rule-mast) solid var(--rule);
-	padding-top: 8px;
-	max-width: clamp(28rem, 34vw, 54rem);
+	margin-bottom: 0;
 }
 
 .scene__title {
@@ -64,9 +62,9 @@
 }
 
 .scene__title--hero {
-	font-size: clamp(3rem, min(8.2vw, 14svh), 11.5rem);
-	line-height: 0.9;
-	max-width: 8ch;
+	font-size: clamp(2.75rem, min(5.6vw, 10svh), 9.5rem);
+	line-height: 0.94;
+	max-width: 9ch;
 }
 
 .scene__body {
@@ -83,20 +81,25 @@
 }
 
 .scene__stats {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 14px 34px;
-	border-top: 1px solid var(--rule);
-	padding-top: 14px;
-	max-width: clamp(34rem, 42vw, 64rem);
+	display: grid;
+	gap: 6px;
+	max-width: clamp(30rem, 34vw, 52rem);
+	background: var(--panel);
+	border: 1px solid var(--edge);
+	border-radius: var(--r-lg);
+	padding: var(--space-4);
 }
 
-.scene__stats dd {
-	font-family: var(--font-display);
-	font-style: italic;
-	font-size: clamp(1.45rem, min(1.8vw, 3svh), 2.4rem);
-	line-height: 1.15;
-	margin-top: 2px;
+.scene__stats div {
+	display: grid;
+	grid-template-columns: 7.5em minmax(0, 1fr);
+	gap: 12px;
+	font-size: var(--fs-small);
+	line-height: 1.45;
+}
+
+.scene__stats dt {
+	font-weight: 600;
 }
 
 .scene__ctas {
@@ -104,9 +107,7 @@
 }
 
 .scene__langs {
-	border-top: 1px solid var(--rule);
-	padding-top: 8px;
-	max-width: clamp(28rem, 34vw, 54rem);
+	font-size: var(--fs-small);
 }
 
 .journey__object {
@@ -151,7 +152,7 @@
 .journey__fill {
 	position: absolute;
 	inset: 0;
-	background: var(--c-aubergine);
+	background: var(--c-aubergine-deep);
 	transform-origin: 0 50%;
 	transform: scaleX(0);
 }
@@ -178,21 +179,29 @@
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
-	border: 1.5px solid var(--c-aubergine);
+	border: 1.5px solid var(--edge);
 	background: var(--ground);
 	flex: none;
 }
 
 .journey__stations a[data-state='done'] .journey__dot {
-	background: var(--c-aubergine);
+	background: var(--c-aubergine-deep);
 }
 
 .journey__stations a[data-state='active'] .journey__dot {
 	background: var(--c-lilac);
 }
 
+.journey__stations .label {
+	font-family: var(--font-body);
+	font-size: var(--fs-small);
+	letter-spacing: 0;
+	text-transform: none;
+	font-weight: 500;
+}
+
 .journey__stations a[data-state='active'] .label {
-	background: var(--c-aubergine);
+	background: var(--c-aubergine-deep);
 	color: var(--c-bone);
 	border-radius: var(--r-xs);
 	padding: 0 6px;
@@ -219,9 +228,86 @@
 
 .call__stage .voice {
 	position: absolute;
-	inset: 0 0 24px;
+	inset: 0 0 78px;
 	width: 100%;
-	height: calc(100% - 24px);
+	height: calc(100% - 78px);
+}
+
+/* Who is on the line, and who has the floor, in the object's own colours. */
+.call__who {
+	position: absolute;
+	left: 50%;
+	bottom: 44px;
+	transform: translateX(-50%);
+	transform-origin: 50% 100%;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	white-space: nowrap;
+}
+
+.call__party {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 12px;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--edge);
+	background: var(--panel);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.4;
+	transition: background var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+}
+
+.call__wave {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	height: 14px;
+}
+
+.call__wave i {
+	width: 3px;
+	height: 4px;
+	border-radius: 2px;
+	background: currentColor;
+	opacity: 0.5;
+}
+
+.call__link {
+	width: 18px;
+	border-top: 2px dotted var(--edge);
+}
+
+.call:is([data-phase='caller'], [data-phase='barge']) .call__party--caller {
+	background: var(--c-aubergine-raised);
+	border-color: var(--c-aubergine-raised);
+	color: var(--c-bone);
+}
+
+.call:is([data-phase='agent'], [data-phase='booked']) .call__party--agent {
+	background: var(--c-lilac);
+	border-color: var(--c-lilac);
+}
+
+.call:is([data-phase='caller'], [data-phase='barge']) .call__party--caller i,
+.call:is([data-phase='agent'], [data-phase='booked']) .call__party--agent i {
+	opacity: 1;
+	animation: wave 0.7s ease-in-out infinite alternate;
+}
+
+.call__wave i:nth-child(2) { animation-delay: -0.45s !important; }
+.call__wave i:nth-child(3) { animation-delay: -0.2s !important; }
+.call__wave i:nth-child(4) { animation-delay: -0.6s !important; }
+
+@keyframes wave {
+	from { height: 3px; }
+	to { height: 14px; }
+}
+
+.journey__stage[data-live='false'] .call__wave i {
+	animation-play-state: paused;
 }
 
 .call__caption {
@@ -229,6 +315,7 @@
 	left: 50%;
 	bottom: 0;
 	transform: translateX(-50%);
+	transform-origin: 50% 100%;
 	white-space: nowrap;
 }
 
@@ -246,7 +333,7 @@
 	flex-direction: column;
 	background: var(--panel);
 	padding-inline: clamp(14px, 1.3vw, 28px);
-	border: 1.5px solid var(--c-aubergine);
+	border: 1.5px solid var(--edge);
 	border-radius: var(--r-xl);
 	box-shadow: 0 30px 50px -30px color-mix(in srgb, var(--c-aubergine) 60%, transparent);
 	opacity: 0;
@@ -284,7 +371,7 @@
 	align-items: center;
 	gap: 10px;
 	padding: 10px 0;
-	border-bottom: 1px solid var(--c-aubergine);
+	border-bottom: 1px solid var(--edge);
 }
 
 /* Red means one thing: the line is live. */
@@ -293,7 +380,7 @@
 	height: 10px;
 	flex: none;
 	border-radius: 50%;
-	border: 1.5px solid var(--c-aubergine);
+	border: 1.5px solid var(--edge);
 }
 
 .call:is([data-phase='agent'], [data-phase='caller'], [data-phase='barge'], [data-phase='booked']) .call__dot {
@@ -389,7 +476,7 @@
 }
 
 .call__record-title {
-	border-bottom: 1px solid var(--c-aubergine);
+	border-bottom: 1px solid var(--edge);
 	padding-bottom: 6px;
 }
 
@@ -401,7 +488,7 @@
 }
 
 .call__fields {
-	border-top: 1px solid var(--c-aubergine);
+	border-top: 1px solid var(--edge);
 }
 
 .call__field {
@@ -410,7 +497,7 @@
 	align-items: baseline;
 	gap: 12px;
 	padding: 5px 0;
-	border-bottom: 1px solid var(--c-aubergine);
+	border-bottom: 1px solid var(--edge);
 	opacity: 0;
 }
 
@@ -448,7 +535,7 @@
 .call__foot {
 	padding-block: 6px 8px;
 	margin-top: 6px;
-	border-top: 1px solid var(--c-aubergine);
+	border-top: 1px solid var(--edge);
 	white-space: nowrap;
 }
 
@@ -482,9 +569,13 @@
 		height: 30%;
 	}
 
+	.call__who {
+		bottom: 0;
+	}
+
 	.call__stage .voice {
-		bottom: 18px;
-		height: calc(100% - 18px);
+		inset: 0 0 30px;
+		height: calc(100% - 30px);
 	}
 
 	.call__card {
@@ -511,7 +602,7 @@
 /* ---------- Narrow screens: copy over object, route as dots ---------- */
 @media (max-width: 899px) {
 	.journey {
-		height: 540vh;
+		height: 470vh;
 	}
 
 	.journey__stage {
@@ -548,23 +639,29 @@
 		max-width: 22rem;
 	}
 
-	.scene__stats {
-		gap: 8px 22px;
-		padding-top: 10px;
+		/* Both hero actions on one row, so the object never covers them. */
+	.scene__ctas {
+		flex-wrap: nowrap;
+		gap: 8px;
 	}
 
-	.scene__stats dd {
-		font-size: 1.2rem;
+	.scene__ctas .btn {
+		padding-inline: 11px;
 	}
 
-	/* Hidden from sight only, so every dot keeps its name for screen readers. */
-	.journey__stations a:not([data-state='active']) .label {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	/* Every station stays named: dots alone mean nothing. */
+	.journey__stations {
+		gap: 2px;
+	}
+
+	.journey__stations a {
+		flex-direction: column;
+		gap: 4px;
+		padding-right: 0;
+	}
+
+	.journey__stations .label {
+		font-size: 0.75rem;
 	}
 }
 
@@ -606,8 +703,6 @@
 }
 
 .journey-static__transcript h2 {
-	border-top: var(--rule-mast) solid var(--rule);
-	padding-top: 8px;
 	margin-bottom: 12px;
 }
 
@@ -634,58 +729,55 @@
 }
 
 .stack__head {
-	display: grid;
-	grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr);
-	gap: var(--space-6);
-	border-top: var(--rule-mast) solid var(--c-bone);
-	padding-top: var(--space-4);
-	margin-bottom: clamp(32px, 5vw, 64px);
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-bottom: clamp(28px, 3vw, 44px);
 }
 
 .stack__head h2 {
-	font-size: var(--fs-h1);
-	line-height: 0.94;
+	font-size: var(--fs-h2);
+	line-height: 0.98;
 	letter-spacing: var(--tracking-tight);
 	max-width: 13ch;
 }
 
-.stack__head p {
-	font-family: var(--font-display);
-	margin-top: var(--space-4);
-	font-size: var(--fs-lead);
-	line-height: 1.35;
-	max-width: clamp(34rem, 42vw, 64rem);
+.stack__head div > p {
+	margin-top: var(--space-3);
+	line-height: 1.55;
+	max-width: 44rem;
 }
 
 .floors {
 	list-style: none;
 	margin: 0;
 	padding: 0;
-	display: flex;
-	flex-direction: column;
-	border-bottom: 1px solid var(--c-bone);
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: var(--space-4);
 }
 
 .floor {
-	display: grid;
-	grid-template-columns: 96px minmax(0, 1fr) minmax(0, 0.8fr);
-	gap: var(--space-5);
-	align-items: baseline;
-	padding-block: var(--space-5);
-	border-top: 1px solid var(--c-bone);
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+	padding: var(--space-5);
+	background: var(--c-aubergine-raised);
+	border-radius: var(--r-lg);
 }
 
 .floor__tag {
-	display: inline-block;
-	border-radius: var(--r-sm);
-	font-family: var(--font-mono);
-	font-weight: 700;
+	align-self: flex-start;
+	border-radius: var(--radius-pill);
+	font-weight: 600;
 	font-size: 0.875rem;
-	letter-spacing: var(--tracking-label);
 	background: var(--c-lilac);
 	color: var(--c-aubergine);
-	padding: 2px 8px;
-	justify-self: start;
+	padding: 3px 12px;
+}
+
+.floor > div {
+	flex: 1;
 }
 
 .floor h3 {
@@ -698,19 +790,71 @@
 	max-width: 32rem;
 }
 
-.floor .label {
-	color: var(--c-lilac);
+.floor__who {
+	font-size: 0.875rem;
+	color: var(--c-lilac-soft);
+}
+
+.stack__note {
+	margin-top: var(--space-5);
+	font-size: var(--fs-small);
+}
+
+@media (max-width: 1100px) {
+	.floors {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.floors {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* ---------- Plain summary and data controls ---------- */
+.brief,
+.controls {
+	display: grid;
+	gap: var(--space-4);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.brief {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.controls {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.brief > *,
+.controls > * {
+	background: var(--panel);
+	border: 1px solid var(--edge);
+	border-radius: var(--r-lg);
+	padding: var(--space-5);
+}
+
+.brief h3,
+.controls h3 {
+	font-size: var(--fs-h3);
+	line-height: 1.05;
+	margin-bottom: var(--space-3);
+}
+
+@media (max-width: 1100px) {
+	.controls {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 760px) {
-	.stack__head {
+	.brief,
+	.controls {
 		grid-template-columns: 1fr;
-		gap: var(--space-3);
-	}
-
-	.floor {
-		grid-template-columns: 1fr;
-		gap: 8px;
 	}
 }
 
@@ -741,15 +885,12 @@
 	}
 
 	.scene__title--hero {
-		font-size: clamp(3rem, min(8.2vw, 12svh), 11.5rem);
+		font-size: clamp(2.5rem, min(5.6vw, 9svh), 9.5rem);
 	}
 
 	.scene__stats {
-		padding-top: 8px;
-	}
-
-	.scene__stats dd {
-		font-size: 1.3rem;
+		padding: 10px 14px;
+		gap: 3px;
 	}
 }
 

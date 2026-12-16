@@ -4,10 +4,9 @@ export default function Terms() {
 	return (
 		<article className="wrap legal">
 			<header className="docs__head">
-				<div className="page-head__kicker">
-					<p className="label">Legal · Terms</p>
-					<p className="label">Preview edition · November 2026</p>
-				</div>
+				<p className="kicker">
+					Legal · Terms · Preview edition · November 2026
+				</p>
 				<h1>Terms</h1>
 				<p className="page-head__lead">Terms for using this website. Use of the Wavia service is covered separately.</p>
 			</header>

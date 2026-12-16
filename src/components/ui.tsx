@@ -3,16 +3,14 @@ import { Link } from 'react-router';
 import { SIGN_UP_URL } from '@/config';
 import { VoiceStack, type VoiceMode } from '@/landing/VoiceStack';
 
-/** Issue-style page header: mono kicker row, large serif title, lead. */
+/** Page header: what the page is, a large serif title, a plain lead. */
 export function PageHead({
-	no,
 	kicker,
 	title,
 	lead,
 	aside,
 	voice = 'idle',
 }: {
-	no: string;
 	kicker: string;
 	title: ReactNode;
 	lead?: ReactNode;
@@ -23,12 +21,9 @@ export function PageHead({
 	return (
 		<header className="page-head">
 			<div className="wrap">
-				<div className="page-head__kicker">
-					<p className="label">{kicker}</p>
-					<p className="label">No. {no}</p>
-				</div>
 				<div className="page-head__grid">
 					<div>
+						<p className="kicker">{kicker}</p>
 						<h1>{title}</h1>
 						{lead ? <p className="page-head__lead">{lead}</p> : null}
 						{aside}
@@ -40,7 +35,7 @@ export function PageHead({
 	);
 }
 
-/** Numbered, ruled section with a heading column. */
+/** A section: kicker, title, one plain line saying what it is for. */
 export function Section({
 	id,
 	label,
@@ -61,7 +56,7 @@ export function Section({
 		<section id={id} className={`section ${className}`} aria-labelledby={headingId}>
 			<div className="wrap">
 				<div className="section__head">
-					<p className="label">{label}</p>
+					<p className="kicker">{label}</p>
 					<div>
 						<h2 id={headingId}>{title}</h2>
 						{intro ? <p>{intro}</p> : null}
@@ -186,9 +181,13 @@ export function Doors() {
 /** Closing call to action band. */
 export function CtaBand({ title, children }: { title: ReactNode; children: ReactNode }) {
 	return (
-		<section className="cta-band wrap" aria-label="Next step">
-			<h2>{title}</h2>
-			<div className="btn-row">{children}</div>
+		<section className="cta-band" aria-label="Next step">
+			<div className="wrap">
+				<div className="cta-band__panel">
+					<h2>{title}</h2>
+					<div className="btn-row">{children}</div>
+				</div>
+			</div>
 		</section>
 	);
 }

@@ -263,13 +263,13 @@ export const VoiceStack = forwardRef<VoiceHandle, Props>(function VoiceStack(
 			<defs>
 				<Grad id={`${id}-lt`} stops={['#efeaff', '#cbbcff', '#a48ff0']} x2="1" y2="1" />
 				<Grad id={`${id}-ls`} stops={['#a892f2', '#8b6fd6', '#4d378c']} x2="1" y2="0" />
-				<Grad id={`${id}-pt`} stops={['#76539f', '#4d3074', '#3d2560']} x2="1" y2="1" />
-				<Grad id={`${id}-ps`} stops={['#553a7d', '#3d2560', '#241332']} x2="1" y2="0" />
+				<Grad id={`${id}-pt`} stops={['#8d6cbc', '#634294', '#4b2f77']} x2="1" y2="1" />
+				<Grad id={`${id}-ps`} stops={['#6b4a9e', '#4b2f77', '#3d2560']} x2="1" y2="0" />
 				<Grad id={`${id}-ct`} stops={['#ffffff', '#fff6e5', '#efe4cb']} x2="1" y2="1" />
 				<Grad id={`${id}-cs`} stops={['#efe4cb', '#cdbfa0', '#8d7c66']} x2="1" y2="0" />
 				<radialGradient id={`${id}-sh`}>
-					<stop offset="0.45" stopColor="#241332" stopOpacity="0.34" />
-					<stop offset="1" stopColor="#241332" stopOpacity="0" />
+					<stop offset="0.45" stopColor="#3d2560" stopOpacity="0.3" />
+					<stop offset="1" stopColor="#3d2560" stopOpacity="0" />
 				</radialGradient>
 			</defs>
 			<ellipse data-floor cx={CX} cy="566" rx="250" ry="58" fill={url('sh')} />

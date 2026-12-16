@@ -66,7 +66,7 @@ export function Header() {
 							))}
 						</ul>
 						<div className="nav__auth">
-							<a className="btn btn--lime" href={SIGN_UP_URL}>
+							<a className="btn" href={SIGN_UP_URL}>
 								Sign up
 							</a>
 							<a className="nav__link" href={SIGN_IN_URL}>

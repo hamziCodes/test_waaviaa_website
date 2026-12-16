@@ -55,10 +55,9 @@ export default function Docs() {
 	return (
 		<div className="wrap docs">
 			<header className="docs__head">
-				<div className="page-head__kicker">
-					<p className="label">Developers · Documentation</p>
-					<p className="label">Protocol v1</p>
-				</div>
+				<p className="kicker">
+					Developers · Documentation · Protocol v1
+				</p>
 				<h1>
 					Developer <span className="hl">docs</span>.
 				</h1>

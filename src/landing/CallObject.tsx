@@ -28,17 +28,33 @@ type Metrics = { dx: number; dy: number; grow: number; viewport: number; tops: n
 
 type Status = { text: string; caption: string; mode: VoiceMode };
 
+const IDLE_CAPTION = 'The agent’s voice, waiting';
+
 function statusFor(p: number): Status {
-	if (p < 0.07) return { text: 'Line idle', caption: '', mode: 'idle' };
-	if (p < 0.22) return { text: 'Incoming call', caption: 'Incoming · clinic line', mode: 'ring' };
-	if (p >= 0.81) return { text: 'Call ended', caption: 'Sealed · record saved', mode: 'record' };
-	if (p >= 0.5 && p < 0.62) return { text: 'Barge-in', caption: 'Barge-in · agent stopped', mode: 'barge' };
-	if (p >= STAMP_AT) return { text: 'Slot agreed', caption: 'Thursday 10:00 · agreed', mode: 'booked' };
+	if (p < 0.07) return { text: 'Line idle', caption: IDLE_CAPTION, mode: 'idle' };
+	if (p < 0.22) return { text: 'Incoming call', caption: 'Ringing: someone is calling', mode: 'ring' };
+	if (p >= 0.81) return { text: 'Call ended', caption: 'Call over, written down', mode: 'record' };
+	if (p >= 0.5 && p < 0.62) return { text: 'Barge-in', caption: 'Caller cut in, agent stops', mode: 'barge' };
+	if (p >= STAMP_AT) return { text: 'Slot agreed', caption: 'Booked: Thursday 10:00', mode: 'booked' };
 	let who: 'agent' | 'caller' = 'agent';
 	for (const line of SCRIPT) if (p >= line.at) who = line.who;
 	return who === 'agent'
-		? { text: 'Agent speaking', caption: 'Lilac · agent speaking', mode: 'agent' }
-		: { text: 'Caller speaking', caption: 'Plum · caller speaking', mode: 'caller' };
+		? { text: 'Agent speaking', caption: 'The AI agent is talking', mode: 'agent' }
+		: { text: 'Caller speaking', caption: 'The caller is talking', mode: 'caller' };
+}
+
+function Party({ who, name }: { who: 'caller' | 'agent'; name: string }) {
+	return (
+		<span className={`call__party call__party--${who}`}>
+			{name}
+			<span className="call__wave">
+				<i />
+				<i />
+				<i />
+				<i />
+			</span>
+		</span>
+	);
 }
 
 export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ still }, ref) {
@@ -46,6 +62,7 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 	const stageRef = useRef<HTMLDivElement>(null);
 	const voiceRef = useRef<VoiceHandle>(null);
 	const captionRef = useRef<HTMLParagraphElement>(null);
+	const whoRef = useRef<HTMLDivElement>(null);
 	const cardRef = useRef<HTMLDivElement>(null);
 	const statusRef = useRef<HTMLSpanElement>(null);
 	const viewportRef = useRef<HTMLDivElement>(null);
@@ -86,6 +103,7 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 		}
 		// The caption rides along but keeps its type size.
 		if (captionRef.current) captionRef.current.style.transform = `translateX(-50%) scale(${r3(1 / scale)})`;
+		if (whoRef.current) whoRef.current.style.transform = `translateX(-50%) scale(${r3(1 / scale)})`;
 		if (cardRef.current) {
 			const o = seg(p, 0.21, 0.25);
 			cardRef.current.style.opacity = String(r3(o));
@@ -142,7 +160,6 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 			if (statusRef.current) statusRef.current.textContent = s.text;
 			if (captionRef.current) {
 				captionRef.current.textContent = s.caption;
-				captionRef.current.hidden = !s.caption;
 			}
 			if (rootRef.current) rootRef.current.dataset.phase = s.mode;
 		}
@@ -169,7 +186,14 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 		<div className="call" ref={rootRef} data-phase="idle">
 			<div className="call__stage" ref={stageRef}>
 				<VoiceStack ref={voiceRef} still={still !== undefined} />
-				<p className="label chip call__caption" ref={captionRef} aria-hidden="true" hidden />
+				<div className="call__who" ref={whoRef} aria-hidden="true">
+					<Party who="caller" name="Caller" />
+					<span className="call__link" />
+					<Party who="agent" name="AI agent" />
+				</div>
+				<p className="chip call__caption" ref={captionRef} aria-hidden="true">
+					{IDLE_CAPTION}
+				</p>
 			</div>
 
 			<div className="call__card" ref={cardRef}>
@@ -190,7 +214,7 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 									lineRefs.current[i] = el;
 								}}
 							>
-								<span className="label">{line.who === 'agent' ? 'Agent' : 'Caller'}</span>
+								<span className="label">{line.who === 'agent' ? 'AI agent' : 'Caller'}</span>
 								{line.heard ? (
 									<>
 										<p className="call__text">

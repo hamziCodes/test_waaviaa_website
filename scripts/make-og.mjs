@@ -20,8 +20,8 @@ await page.evaluate(async () => {
 	document.body.innerHTML = `
 		<div style="position:fixed;inset:0;background:var(--c-bone,#FAF6EC);color:#241332">
 			<div style="position:absolute;left:80px;top:64px;font:italic 56px 'Instrument Serif'">wavia</div>
-			<div style="position:absolute;left:80px;top:180px;font:112px/1.18 'Instrument Serif'">It picks up.<br><i style="background:#C6F24E;padding:0 .12em">It listens.</i></div>
-			<div style="position:absolute;left:80px;bottom:64px;font:22px 'Space Mono';letter-spacing:.08em;text-transform:uppercase">A real-time voice AI engine</div>
+			<div style="position:absolute;left:80px;top:180px;font:112px/1.18 'Instrument Serif'">AI that answers<br>the <i style="background:#C6F24E;padding:0 .12em">call.</i></div>
+			<div style="position:absolute;left:80px;bottom:64px;font:22px 'Space Mono';letter-spacing:.08em;text-transform:uppercase">Voice AI agents for calls</div>
 			<div id="art" style="position:absolute;right:50px;top:50px;width:490px">${voice}</div>
 		</div>`;
 	const svg = document.querySelector('#art svg');

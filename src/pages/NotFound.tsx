@@ -6,7 +6,6 @@ export default function NotFound() {
 		<>
 			<PageHead
 				voice="idle"
-				no="404"
 				kicker="Not found"
 				title={
 					<>

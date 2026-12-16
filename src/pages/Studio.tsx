@@ -29,8 +29,9 @@ function Row({ k, v, chip }: { k: string; v: string; chip?: string }) {
 const TOUR = [
 	{
 		id: 'agents',
-		label: '01 · Agents',
+		label: 'Agents',
 		title: 'Build an agent, then publish a version.',
+intro: 'Where you set up what your agent says and does.',
 		body: [
 			'An agent holds its instructions, language and voice, and its provider routes — designed for two per stage, for failover.',
 			'Publishing creates a version. Published versions are immutable, so what is answering your calls today does not change while you edit tomorrow’s.',
@@ -45,8 +46,9 @@ const TOUR = [
 	},
 	{
 		id: 'knowledge',
-		label: '02 · Knowledge',
+		label: 'Knowledge',
 		title: 'Give it something to know.',
+intro: 'The documents and answers your agent can use.',
 		body: [
 			'Knowledge bases hold documents and FAQs. Before a caller ever asks, you can preview the answer the agent would give — with citations back to the source it used.',
 		],
@@ -62,8 +64,9 @@ const TOUR = [
 	},
 	{
 		id: 'test',
-		label: '03 · Test',
+		label: 'Test',
 		title: 'Talk to it in the browser.',
+intro: 'Try a conversation before any customer does.',
 		body: [
 			'The browser voice test lets you speak to an agent from Studio and read the transcript as it happens — including what happens when you interrupt it.',
 		],
@@ -77,8 +80,9 @@ const TOUR = [
 	},
 	{
 		id: 'channels',
-		label: '04 · Channels',
+		label: 'Channels',
 		title: 'Put it on a line, or on a page.',
+intro: 'Where callers can reach your agent.',
 		body: [
 			'Phone calling is planned, with Telnyx as the candidate carrier, for inbound and controlled single outbound calls. Or embed the agent in your own web app with the SDK and a server-minted session token.',
 		],
@@ -92,8 +96,9 @@ const TOUR = [
 	},
 	{
 		id: 'conversations',
-		label: '05 · Conversations',
+		label: 'Conversations',
 		title: 'Every call, written down.',
+intro: 'What you can read after a call ends.',
 		body: [
 			'Each conversation keeps its transcript, a post-call summary and the fields you asked to extract. Retention, legal hold and deletion are applied here too.',
 		],
@@ -107,8 +112,9 @@ const TOUR = [
 	},
 	{
 		id: 'operate',
-		label: '06 · Operate',
+		label: 'Operate',
 		title: 'Usage, limits, audit, keys.',
+intro: 'Keeping track of use, access and who changed what.',
 		body: [
 			'See usage against your limits — sessions, minutes, language-model tokens, speech-to-text and text-to-speech seconds. Every workspace action lands in the audit log. Developers manage API keys; provider keys you bring are stored encrypted.',
 		],
@@ -136,7 +142,6 @@ export default function Studio() {
 		<>
 			<PageHead
 				voice="booked"
-				no="03"
 				kicker="Studio · for business teams"
 				title={
 					<>
@@ -157,7 +162,7 @@ export default function Studio() {
 			/>
 
 			{TOUR.map((t) => (
-				<Section key={t.id} id={t.id} label={t.label} title={t.title}>
+				<Section key={t.id} id={t.id} label={t.label} title={t.title} intro={t.intro}>
 					<div className="split">
 						<div className="prose">
 							{t.body.map((b) => (
@@ -171,7 +176,7 @@ export default function Studio() {
 
 			<Section
 				id="workspaces"
-				label="07 · Workspaces"
+				label="Workspaces"
 				title="A workspace for your team."
 				intro="Invite people to a workspace and give each one a role."
 			>

@@ -7,25 +7,25 @@ import { SIGN_UP_URL } from '@/config';
 
 const FLOORS = [
 	{
-		tag: 'VAD',
+		tag: '1 · Hear',
 		title: 'Hears you stop talking.',
 		body: 'Silero voice activity detection marks where speech starts and ends, so the engine knows when the caller has finished a turn.',
 		who: 'Silero VAD',
 	},
 	{
-		tag: 'STT',
+		tag: '2 · Transcribe',
 		title: 'Turns speech into text, as it arrives.',
 		body: 'Streaming speech-to-text produces partial and final transcripts while the caller is still speaking.',
 		who: 'Candidates: ' + PROVIDERS.stt.join(' · '),
 	},
 	{
-		tag: 'LLM',
+		tag: '3 · Decide',
 		title: 'Decides what to say.',
 		body: 'A language model answers from your agent’s instructions and knowledge base.',
 		who: 'Candidates: ' + PROVIDERS.llm.join(' · '),
 	},
 	{
-		tag: 'TTS',
+		tag: '4 · Speak',
 		title: 'Speaks back — and stops when you do.',
 		body: 'Speech is streamed as it is generated. A barge-in clears playback and commits only the text that was played.',
 		who: 'Candidates: ' + PROVIDERS.tts.join(' · '),
@@ -33,10 +33,10 @@ const FLOORS = [
 ];
 
 const CONTROLS = [
-	{ no: '01', title: 'Retention', body: 'Set how long conversations are kept in a workspace.' },
-	{ no: '02', title: 'Legal hold', body: 'Hold conversations so retention does not remove them while a hold applies.' },
-	{ no: '03', title: 'Deletion and erasure', body: 'Delete a single conversation, or erase a whole workspace, with an audit trail of what happened.' },
-	{ no: '04', title: 'Log redaction', body: 'Logs are redacted, so sensitive values are not written out in plain text.' },
+	{ title: 'Retention', body: 'Set how long conversations are kept in a workspace.' },
+	{ title: 'Legal hold', body: 'Hold conversations so retention does not remove them while a hold applies.' },
+	{ title: 'Deletion and erasure', body: 'Delete a single conversation, or erase a whole workspace, with an audit trail of what happened.' },
+	{ title: 'Log redaction', body: 'Logs are redacted, so sensitive values are not written out in plain text.' },
 ];
 
 export default function Home() {
@@ -44,15 +44,39 @@ export default function Home() {
 		<>
 			<CallJourney />
 
+			<Section
+				id="in-short"
+				label="In short"
+				title="What Wavia is."
+				intro="The short version, if you would rather not scroll through a call."
+			>
+				<ul className="brief" role="list">
+					<li>
+						<h3>A voice agent</h3>
+						<p>Software that talks with your caller, answers from your instructions and writes the call down. English, Urdu, Arabic and Malay are planned.</p>
+					</li>
+					<li>
+						<h3>Made for</h3>
+						<p>Businesses that want calls handled, and developers who want voice inside their own product.</p>
+					</li>
+					<li>
+						<h3>Priced from $29</h3>
+						<p>
+							Studio is $29 a month. Core, with planned phone lines, is $149. Larger setups are quoted.{' '}
+							<Link to="/pricing">See pricing</Link>
+						</p>
+					</li>
+				</ul>
+			</Section>
+
 			<section className="stack on-dark" aria-labelledby="stack-title">
 				<div className="wrap">
 					<div className="stack__head">
-						<p className="label label--lilac">The engine</p>
+						<p className="kicker">How each reply is made</p>
 						<div>
 							<h2 id="stack-title">One loop. Four jobs.</h2>
 							<p>
-								Every turn runs through one native WebSocket pipeline. Turn latency is measured from the end of speech to
-								the first audible sample.
+								Each time the caller says something, the engine does these four things, in order, over one live connection.
 							</p>
 						</div>
 					</div>
@@ -64,11 +88,11 @@ export default function Home() {
 									<h3>{f.title}</h3>
 									<p>{f.body}</p>
 								</div>
-								<p className="label">{f.who}</p>
+								<p className="floor__who">{f.who}</p>
 							</Reveal>
 						))}
 					</ol>
-					<p className="label" style={{ marginTop: 24 }}>
+					<p className="stack__note">
 						Designed for two routes at each agent stage, so a provider can fail over ·{' '}
 						<Link to="/how-it-works">How it works</Link>
 					</p>
@@ -77,7 +101,7 @@ export default function Home() {
 
 			<Section
 				id="doors"
-				label="Three doors"
+				label="Three ways to use it"
 				title={
 					<>
 						Pick the way <em>in</em>.
@@ -90,18 +114,15 @@ export default function Home() {
 
 			<Section
 				id="controls"
-				label="Your data"
+				label="Your data and privacy"
 				title="Controls you can point at."
-				intro="Privacy in Wavia is a set of product controls, not a badge. Here is what exists today."
+				intro="Four controls over how long call records are kept, who can remove them and what shows up in logs."
 			>
-				<ul className="ledger" role="list">
+				<ul className="controls" role="list">
 					{CONTROLS.map((c) => (
-						<li key={c.no}>
-							<span className="label">{c.no}</span>
-							<div>
-								<h3>{c.title}</h3>
-								<p>{c.body}</p>
-							</div>
+						<li key={c.title}>
+							<h3>{c.title}</h3>
+							<p>{c.body}</p>
 						</li>
 					))}
 				</ul>

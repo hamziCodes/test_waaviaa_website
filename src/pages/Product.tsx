@@ -8,7 +8,6 @@ export default function Product() {
 		<>
 			<PageHead
 				voice="agent"
-				no="01"
 				kicker="Product"
 				title={
 					<>
@@ -20,7 +19,7 @@ export default function Product() {
 
 			<Section
 				id="pipeline"
-				label="01 · The pipeline"
+				label="The pipeline"
 				title="One native WebSocket pipeline."
 				intro="Audio in, audio out, over a single realtime connection. Four stages, each streaming into the next."
 			>
@@ -66,7 +65,7 @@ export default function Product() {
 
 			<Section
 				id="interruption"
-				label="02 · Interruption"
+				label="Interruption"
 				title={
 					<>
 						Talk over it. It <em>yields</em>.
@@ -107,7 +106,7 @@ export default function Product() {
 
 			<Section
 				id="languages"
-				label="03 · Languages"
+				label="Languages"
 				title="Four languages by design."
 				intro="The engine is designed for the languages below. A session can request a language and a voice when it is created."
 			>
@@ -123,7 +122,7 @@ export default function Product() {
 
 			<Section
 				id="channels"
-				label="04 · Where calls come from"
+				label="Where calls come from"
 				title="Phone lines and the browser."
 				intro="The same agent is designed to answer a phone call or a web session."
 			>
@@ -151,7 +150,7 @@ export default function Product() {
 
 			<Section
 				id="providers"
-				label="05 · Providers"
+				label="Providers"
 				title="Your choice of models, with failover."
 				intro="Designed for two provider routes per stage, so a stage can fail over. The providers below are candidates, not yet locked in."
 			>
@@ -169,7 +168,7 @@ export default function Product() {
 
 			<Section
 				id="privacy"
-				label="06 · Data controls"
+				label="Data controls"
 				title="Controls, described plainly."
 				intro="What the product does with conversation data, and what you can do about it."
 			>
@@ -199,7 +198,7 @@ export default function Product() {
 
 			<Section
 				id="deploy"
-				label="07 · Deployment"
+				label="Deployment"
 				title="Run it where you need it."
 				intro="Wavia ships as container images, so it can be self-hosted."
 			>
@@ -215,7 +214,7 @@ export default function Product() {
 			</Section>
 
 			<CtaBand title="See how one call moves through it.">
-				<Link className="btn" to="/how-it-works">
+				<Link className="btn btn--ghost" to="/how-it-works">
 					How it works
 				</Link>
 				<a className="btn btn--lime" href={SIGN_UP_URL}>

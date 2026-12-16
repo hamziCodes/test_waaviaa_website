@@ -150,7 +150,7 @@ button {
 	top: 8px;
 	z-index: 100;
 	padding: 10px 14px;
-	background: var(--c-aubergine);
+	background: var(--c-aubergine-deep);
 	color: var(--c-bone);
 	font-family: var(--font-mono);
 	font-size: var(--fs-label);

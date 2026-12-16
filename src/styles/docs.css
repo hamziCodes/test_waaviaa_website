@@ -26,7 +26,6 @@
 	grid-template-columns: 220px minmax(0, 1fr);
 	gap: clamp(28px, 5vw, 72px);
 	padding-bottom: clamp(48px, 8vw, 96px);
-	border-top: var(--rule-mast) solid var(--rule);
 	padding-top: var(--space-5);
 }
 
@@ -42,11 +41,6 @@
 	list-style: none;
 	padding: 0;
 	margin: 10px 0 0;
-	border-top: 1px solid var(--rule);
-}
-
-.docs__toc li {
-	border-bottom: 1px solid var(--rule);
 }
 
 .docs__toc a {

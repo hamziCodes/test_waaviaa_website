@@ -66,7 +66,6 @@ export default function HowItWorks() {
 		<>
 			<PageHead
 				voice="barge"
-				no="02"
 				kicker="How it works"
 				title={
 					<>
@@ -76,7 +75,7 @@ export default function HowItWorks() {
 				lead="The landing page shows the call. This page explains it: what happens at each stage, what the protocol says, and what is left behind afterwards."
 			/>
 
-			<Section id="steps" label="The call" title="Seven steps, one connection.">
+			<Section id="steps" label="The call" title="Seven steps, one connection." intro="Everything that happens from the start of a call to its written record.">
 				<ol className="ledger" role="list">
 					{STEPS.map((s) => (
 						<li key={s.no}>

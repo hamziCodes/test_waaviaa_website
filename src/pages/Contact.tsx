@@ -27,7 +27,6 @@ export default function Contact() {
 		<>
 			<PageHead
 				voice="ring"
-				no="08"
 				kicker="Contact"
 				title={
 					<>
@@ -37,7 +36,7 @@ export default function Contact() {
 				lead="Custom deployments, questions about Studio or the SDKs, or a quote: write to the team directly."
 			/>
 
-			<Section id="write" label="01 · Write to us" title="By email.">
+			<Section id="write" label="Write to us" title="By email." intro="Tell us about your calls, or ask anything about Wavia.">
 				<div className="split">
 					<div>
 						{CONTACT_EMAIL ? (
@@ -103,7 +102,7 @@ export default function Contact() {
 				</div>
 			</Section>
 
-			<Section id="elsewhere" label="02 · Other routes" title="Or start on your own.">
+			<Section id="elsewhere" label="Other routes" title="Or start on your own." intro="You do not need to talk to us first.">
 				<div className="cols">
 					<div>
 						<span className="label">Studio</span>
