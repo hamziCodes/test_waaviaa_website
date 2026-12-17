@@ -52,7 +52,7 @@ function Title({ scene, as: Tag }: { scene: Scene; as: 'h1' | 'h2' }) {
 function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 	return (
 		<>
-			<p className="scene__step scene__label">{scene.label}</p>
+			<p className={index === 0 ? 'kicker scene__label' : 'scene__step scene__label'}>{scene.label}</p>
 			<Title scene={scene} as={index === 0 ? 'h1' : 'h2'} />
 			<p className="scene__body">{scene.body}</p>
 			{index === 0 ? (
@@ -61,20 +61,10 @@ function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 						<Link className="btn btn--lime" to="/demo">
 							Read a sample report
 						</Link>
-						<a className="btn btn--ghost" href="#in-short">
+						<a className="arrow-link" href="#in-short">
 							Skip to the facts
 						</a>
 					</div>
-					<dl className="scene__stats">
-						<div>
-							<dt>Who it’s for</dt>
-							<dd>Businesses that take calls, and developers adding voice to an app.</dd>
-						</div>
-						<div>
-							<dt>On a call</dt>
-							<dd>It answers, follows your instructions and saves a record.</dd>
-						</div>
-					</dl>
 				</>
 			) : null}
 		</>
@@ -198,7 +188,6 @@ function ScrollJourney() {
 				</div>
 				<div className="journey__object">
 					<CallObject ref={callRef} />
-					<SoundToggle />
 				</div>
 				<nav className="journey__route" aria-label="Call journey">
 					<span className="journey__track" aria-hidden="true">
@@ -220,6 +209,7 @@ function ScrollJourney() {
 							</li>
 						))}
 					</ol>
+					<SoundToggle />
 				</nav>
 			</div>
 		</section>

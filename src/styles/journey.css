@@ -42,7 +42,7 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	gap: clamp(10px, 2vh, 20px);
+	gap: clamp(14px, 2.6vh, 28px);
 	will-change: opacity, transform;
 }
 
@@ -52,6 +52,7 @@
 
 .scene__label {
 	margin-bottom: 0;
+	align-self: flex-start;
 }
 
 /* Which step of the call: plain data text, not a tag, so it never reads as a section kicker. */
@@ -132,7 +133,7 @@
 
 	/* The opening scene has the stage to itself, so it may run wider. */
 	.scene:first-child {
-		width: 140%;
+		width: 165%;
 	}
 }
 
@@ -145,6 +146,14 @@
 	grid-column: 1 / -1;
 	position: relative;
 	padding-top: 10px;
+	display: flex;
+	align-items: flex-start;
+	gap: clamp(8px, 2vw, 24px);
+}
+
+.journey__route .journey__stations {
+	flex: 1;
+	min-width: 0;
 }
 
 .journey__track {
@@ -316,6 +325,16 @@
 
 .journey__stage[data-live='false'] .call__wave i {
 	animation-play-state: paused;
+}
+
+.call[data-phase='idle'] .call__who,
+.call[data-phase='idle'] .call__caption {
+	opacity: 0;
+}
+
+.call__who,
+.call__caption {
+	transition: opacity var(--dur-base, 250ms) ease;
 }
 
 .call__caption {
@@ -615,7 +634,7 @@
 	}
 
 	.journey__copy {
-		min-height: clamp(140px, 19svh, 260px);
+		min-height: clamp(160px, 25svh, 300px);
 	}
 
 	.scene__stats,
@@ -922,15 +941,12 @@
 
 /* Sound toggle: one quiet control at the stage's top right, off by default. */
 .sound-toggle {
-	position: absolute;
-	top: calc(var(--nav-h) + 4px);
-	right: clamp(12px, 2vw, 32px);
-	z-index: 3;
+	flex: none;
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	min-height: 40px;
-	padding: 6px 14px;
+	min-height: 36px;
+	padding: 4px 12px;
 	border: 1px solid var(--edge);
 	border-radius: var(--r-sm);
 	background: var(--panel);
@@ -952,10 +968,9 @@
 
 @media (max-width: 899px) {
 	.sound-toggle {
-		width: 40px;
+		width: 36px;
 		padding: 0;
 		justify-content: center;
-		right: var(--gutter);
 	}
 
 	.sound-toggle__text {
@@ -966,7 +981,11 @@
 		clip: rect(0 0 0 0);
 	}
 
-	.scene__label {
-		padding-right: 52px;
+}
+
+/* Opening scene: a little more measure for the subcopy now the facts card is gone. */
+@media (min-width: 1100px) {
+	.scene:first-child .scene__body {
+		max-width: clamp(26rem, 32vw, 50rem);
 	}
 }
