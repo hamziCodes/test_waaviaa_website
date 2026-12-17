@@ -47,8 +47,17 @@
 	--accent-on-dark: var(--c-lime);
 	--rule-on-dark: var(--c-aubergine-line);
 
-	/* Faces: Instrument Serif display (italic accent), Space Mono labels,
-	 * Inter body. */
+	/* Type rules (one system, site-wide):
+	 * Instrument Serif = display headlines, wordmark, footer mark/tag, price
+	 *   figures. Never body copy, never transcript, never UI.
+	 * Inter = everything people read or press: subcopy, buttons, kicker, chips,
+	 *   stations, captions, transcript, nav, footer signature.
+	 * Space Mono = code, and small DATA labels only (.label: card mast, status,
+	 *   speaker names, table heads). One size, --fs-label.
+	 * Sizes: display tiers below, then lead > body > small > ui > label.
+	 *   UI tier (--fs-ui) = buttons, kicker, chips, stations, captions.
+	 * Shapes: --r-tag for tags and status, --r-chip for captions, --r-sm for
+	 *   buttons, --r-lg cards. Round shapes are dots only. */
 	--font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 	--font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 	--font-body: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -60,9 +69,12 @@
 	--fs-h2: clamp(2.1rem, min(4.6vw, 7.5svh), 5.75rem);
 	--fs-h3: clamp(1.55rem, min(2.5vw, 4.2svh), 3rem);
 	--fs-kpi: clamp(3.5rem, min(6.5vw, 10svh), 7.5rem);
-	--fs-lead: clamp(1.3rem, min(2vw, 3.4svh), 2rem);
+	--fs-lead: clamp(1.125rem, min(1.3vw, 2.5svh), 1.1875rem);
+	--fs-tag: clamp(1.3rem, min(2vw, 3.4svh), 2rem);
+	--fs-h4: clamp(1.375rem, 0.5vw + 1.15rem, 1.875rem);
 	--fs-body: clamp(1.0625rem, 0.4vw + 0.88rem, 1.25rem);
-	--fs-small: clamp(1rem, 0.25vw + 0.9rem, 1.125rem);
+	--fs-small: clamp(0.9375rem, 0.2vw + 0.86rem, 1.0625rem);
+	--fs-ui: clamp(0.875rem, 0.12vw + 0.82rem, 1rem);
 	--fs-label: clamp(0.8125rem, 0.15vw + 0.76rem, 0.9375rem);
 	--fs-code: clamp(0.875rem, 0.2vw + 0.8rem, 1rem);
 
@@ -99,7 +111,8 @@
 	--r-md: 14px;
 	--r-lg: 18px;
 	--r-xl: 28px;
-	--radius-pill: 999px;
+	--r-tag: var(--r-xs);
+	--r-chip: var(--r-sm);
 	--radius-panel: var(--r-lg);
 
 	/* Motion — restrained, interruptible */

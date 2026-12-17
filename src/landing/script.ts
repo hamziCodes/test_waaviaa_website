@@ -2,7 +2,7 @@
  * The landing page's one call, as a scripted demo.
  *
  * This is NOT a recording and NOT a live session. Every line is written for the
- * page and the stage says so on its own face ("Scripted demo · no audio").
+ * page and the stage says so on its own face ("Scripted demo · sound optional").
  * The scenario is generic (a clinic line) and names no real business.
  *
  * Timing values are positions along the journey's scroll progress (0 → 1),

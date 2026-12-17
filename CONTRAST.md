@@ -29,6 +29,8 @@ aubergine ink; red #E5484D is a recording dot only, never text.
 | --- | --- | --- | --- |
 | Aubergine ink #241332 | Lilac soft #E3DCFF (sample banner, current nav) | 13.13:1 | pass |
 | Amber ink #6B4E00 | Amber wash #FDF0D5 (report warning chip) | 6.85:1 | pass |
+| Lilac deep #7A5BC4 | Bone #FAF6EC (journey step label) | 4.72:1 | pass |
+| Bone at 72% | Plum #3D2560 (footer signature, was 82%) | 6.92:1 | pass |
 
 Dark surfaces are one plum family (#3D2560 and #4B2F77). Aubergine ink
 #241332 is used for text and line art only, never as a fill.

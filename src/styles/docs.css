@@ -47,7 +47,7 @@
 	display: block;
 	padding: 7px 0;
 	text-decoration: none;
-	font-size: 1.0625rem;
+	font-size: var(--fs-small);
 }
 
 .docs__toc a:hover {
@@ -133,7 +133,7 @@
 .field select,
 .field textarea {
 	font: inherit;
-	font-size: 1.0625rem;
+	font-size: var(--fs-small);
 	color: var(--ink);
 	background: var(--panel);
 	border: 1.5px solid var(--rule);
@@ -166,7 +166,7 @@
 }
 
 .field__hint {
-	font-size: 1rem;
+	font-size: var(--fs-small);
 }
 
 /* ---------- Auth hand-off ---------- */

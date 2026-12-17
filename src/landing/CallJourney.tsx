@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CallObject, type CallHandle } from './CallObject';
+import { SoundToggle } from './SoundToggle';
 import { SCENES, SCRIPT, type Scene } from './script';
 import { clamp01, r3, seg } from './motion';
 
@@ -51,7 +52,7 @@ function Title({ scene, as: Tag }: { scene: Scene; as: 'h1' | 'h2' }) {
 function SceneCopy({ scene, index }: { scene: Scene; index: number }) {
 	return (
 		<>
-			<p className="kicker scene__label">{scene.label}</p>
+			<p className="scene__step scene__label">{scene.label}</p>
 			<Title scene={scene} as={index === 0 ? 'h1' : 'h2'} />
 			<p className="scene__body">{scene.body}</p>
 			{index === 0 ? (
@@ -197,6 +198,7 @@ function ScrollJourney() {
 				</div>
 				<div className="journey__object">
 					<CallObject ref={callRef} />
+					<SoundToggle />
 				</div>
 				<nav className="journey__route" aria-label="Call journey">
 					<span className="journey__track" aria-hidden="true">

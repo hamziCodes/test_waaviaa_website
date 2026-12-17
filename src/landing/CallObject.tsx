@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useImperativeHandle, useLayoutEffect, useRef }
 import { BARGE_IN_AT, RECORD, SCRIPT, STAMP_AT } from './script';
 import { ease, lerp, r3, seg } from './motion';
 import { VoiceStack, type VoiceHandle, type VoiceMode } from './VoiceStack';
+import { setMode as setSoundMode } from './callAudio';
 
 /**
  * The call, in two parts that stay on screen together: the voice object, which
@@ -157,13 +158,14 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 		if (s.text !== lastStatus.current) {
 			lastStatus.current = s.text;
 			voiceRef.current?.setMode(s.mode);
+			if (still === undefined) setSoundMode(s.mode);
 			if (statusRef.current) statusRef.current.textContent = s.text;
 			if (captionRef.current) {
 				captionRef.current.textContent = s.caption;
 			}
 			if (rootRef.current) rootRef.current.dataset.phase = s.mode;
 		}
-	}, []);
+	}, [still]);
 
 	useImperativeHandle(ref, () => ({ apply, measure }), [apply, measure]);
 
@@ -253,7 +255,7 @@ export const CallObject = forwardRef<CallHandle, Props>(function CallObject({ st
 						</dl>
 					</div>
 				</div>
-				<p className="label call__foot">Scripted demo · no audio</p>
+				<p className="label call__foot">Scripted demo · sound optional</p>
 			</div>
 		</div>
 	);
